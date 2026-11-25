@@ -1,0 +1,659 @@
+{
+ "max_stagnant_visits": 6,
+ "max_transitions": 30,
+ "skills": {},
+ "perception": {},
+ "lean": {
+  "home_reserve_actions": 70,
+  "joint_cap": 0.18,
+  "unwrap_max": 5.85,
+  "park_cap": 0.2,
+  "park_swing": 1.35,
+  "ready_raise": 0.08,
+  "cart_piece": 0.05,
+  "yaw_piece_deg": 25,
+  "carry_yaw_piece_deg": 45,
+  "table_z_prior": 0.765,
+  "max_rounds": 3,
+  "max_attempts_per_object": 2,
+  "min_actions_per_object": 110,
+  "order": [
+   "hammer",
+   "electric_toothbrush",
+   "car",
+   "shoe"
+  ],
+  "grasp_depth": 0.028,
+  "min_grasp_above_table": 0.008,
+  "finger_table_clearance": 0.004,
+  "hover": 0.1,
+  "close_actions": 9,
+  "open_actions": 6,
+  "held_gap": 0.003,
+  "carry_margin": 0.03,
+  "relay_lift": 0.05,
+  "relay_release_gap": 0.012,
+  "relay_x": [
+   0.0,
+   -0.05,
+   0.05,
+   -0.1,
+   0.1
+  ],
+  "relay_y": [
+   -0.2,
+   -0.16,
+   -0.24,
+   -0.12
+  ],
+  "tilt_passes": [
+   [
+    10
+   ],
+   [
+    20
+   ],
+   [
+    0
+   ]
+  ],
+  "wall_margin": 0.02,
+  "release_below_rim": 0.02,
+  "entry_gap": 0.03,
+  "lane": 0.035,
+  "su_max": 0.02,
+  "held_cap": 0.08,
+  "tilt_cap": 0.04,
+  "release_grip": 0.85,
+  "relay_front": [
+   0.075,
+   0.11,
+   0.15
+  ],
+  "relay_side": [
+   0.0,
+   0.06,
+   -0.06,
+   0.12,
+   -0.12,
+   0.18,
+   -0.18
+  ],
+  "relay_radius": 0.08,
+  "max_relay_points": 24,
+  "measure_in_hand": true,
+  "in_hand_min_points": 60,
+  "in_hand_max_off": 0.03,
+  "grasp_depth_by": {
+   "shoe": 0.04,
+   "car": 0.04,
+   "electric_toothbrush": 0.04
+  },
+  "controller_seconds": 1900,
+  "max_piece_jump": 1.2,
+  "relay_grasp_tilts": [
+   0,
+   15,
+   30
+  ],
+  "grasp_tilt_max_dot": 0.8,
+  "relay_reach": 0.47,
+  "grasp_shift_by": {
+   "hammer": 0.045,
+   "electric_toothbrush": -0.02
+  },
+  "plan_native": false,
+  "relocalize_relay": true,
+  "release_open": 0.01,
+  "wall_inner": 0.012,
+  "finger_reach": 0.03,
+  "carry_radius": 0.08,
+  "coll_margin": 0.02,
+  "coll_finger_margin": 0.006,
+  "coll_min_hits": 2,
+  "out_clear": 0.03,
+  "top_open_actions": 3,
+  "box_check": true,
+  "regrasp": true,
+  "collision_check": true,
+  "coll_shifts": [
+   0.03,
+   -0.03,
+   0.055,
+   -0.055
+  ],
+  "shift_end_keep": 0.03,
+  "relay_up": 0.08,
+  "box_move_tol": 0.008,
+  "box_check_pad": 0.06,
+  "coll_grasp_margin": 0.008,
+  "defer_flap_objects": true,
+  "standoff": [
+   0.1,
+   0.14
+  ],
+  "dogleg_gain": 0.01,
+  "box_rim_tol": 0.012,
+  "shoe_heel_check": false,
+  "shoe_peak_frac": 0.06,
+  "box_check_window": 0.06,
+  "depth_window": 0.03,
+  "depth_len_range": [
+   0.8,
+   1.15
+  ],
+  "late_if_steep": [
+   "shoe"
+  ],
+  "steep_tilt": 20,
+  "length_floor": {
+   "shoe": 0.145,
+   "hammer": 0.145,
+   "electric_toothbrush": 0.14
+  },
+  "drag": {
+   "enabled": true,
+   "target_r": 0.42,
+   "trigger_r": 0.45,
+   "min_front_y": -0.17,
+   "max_d": 0.16,
+   "min_d": 0.04,
+   "overlap": 0.035,
+   "wall": 0.004,
+   "offsets": [
+    0.0,
+    0.03
+   ],
+   "close_actions": 14,
+   "pinch_min": 0.0007,
+   "cap": 0.012,
+   "max_drags": 3,
+   "lateral": {
+    "enabled": true,
+    "max_lat": 0.2,
+    "min_lat": 0.06,
+    "max_norm": 0.2,
+    "max_abs_x": 0.3,
+    "min_gain": 0.02,
+    "lane_pad": 0.03,
+    "z_margin": 0.0,
+    "finger_band": 0.05,
+    "finger_halfwidth": 0.05,
+    "offsets": [
+     0.0,
+     0.03,
+     -0.03,
+     0.06,
+     -0.06
+    ],
+    "edge_r": 0.55,
+    "edge_max_off": 0.045,
+    "land_pad": 0.06
+   },
+   "reobserve": true
+  },
+  "palm_wall_margin": 0.0,
+  "palm_wall_min_hits": 3,
+  "grasp_block_tol": 0.008,
+  "block_shift": 0.015,
+  "block_rise": 0.04,
+  "thin_lanes": true,
+  "entry_droop": {
+   "hammer": 0.02
+  },
+  "pitch_gain": 1.5,
+  "pitch_extra_max": 0.04,
+  "middle_lane": [
+   "hammer"
+  ],
+  "slow_carry": {
+   "hammer": 0.6,
+   "shoe": 0.6
+  },
+  "com_grasp": [
+   "hammer"
+  ],
+  "com_bias": {
+   "hammer": 0.0
+  },
+  "front_check": [],
+  "front_zoom_px": 400,
+  "front_cache_r": 0.03,
+  "wall_roll": {
+   "enabled": true,
+   "near": 0.12,
+   "margin": 0.005,
+   "stride": 2,
+   "phis": [
+    0,
+    10,
+    15,
+    20,
+    25,
+    30
+   ],
+   "extras": [
+    0.02,
+    0.012,
+    0.007
+   ],
+   "max_rise": 0.012,
+   "front_gap": 0.075,
+   "min_hits": 1,
+   "names": [
+    "electric_toothbrush",
+    "hammer"
+   ]
+  },
+  "wall_shove": {
+   "enabled": false,
+   "per_object": 1,
+   "max_total": 3,
+   "center_gap": 0.075,
+   "edge_gap": 0.045,
+   "top_margin": 0.015,
+   "target_gap": 0.095,
+   "min_d": 0.03,
+   "max_d": 0.07
+  },
+  "wall_clear": 0.02,
+  "slide_extra": [
+   0.05,
+   0.035,
+   0.02,
+   0.0
+  ],
+  "high_first": {
+   "enabled": true,
+   "min_extra": 0.035,
+   "tilt_passes": [
+    [
+     10
+    ],
+    [
+     20
+    ],
+    [
+     0
+    ]
+   ]
+  },
+  "push_resurvey": {
+   "enabled": true,
+   "min_move": 0.03,
+   "min_turn": 10.0,
+   "max_breaks": 2
+  },
+  "fix_axis": {
+   "enabled": false,
+   "min_angle": 45.0,
+   "max_per_object": 1,
+   "max_per_round": 2,
+   "rim_clear": 0.03,
+   "drop": 0.03,
+   "min_actions": 90,
+   "block_tol_gain": 1.5,
+   "tilts": [
+    0,
+    10,
+    20
+   ],
+   "rim_clears": [
+    0.03,
+    0.0,
+    -0.03
+   ],
+   "extra_round": true,
+   "min_vis_len": {
+    "car": 0.06,
+    "shoe": 0.1,
+    "hammer": 0.1,
+    "electric_toothbrush": 0.1
+   },
+   "min_points": 150,
+   "exclude": [
+    "hammer"
+   ],
+   "worst_first": true
+  },
+  "extra_attempt": {
+   "enabled": true,
+   "extra": 1,
+   "min_remaining": 200
+  },
+  "box_prior": {
+   "enabled": true,
+   "erode_px": 2,
+   "length": 0.196,
+   "width": 0.17,
+   "height": 0.109,
+   "height_tol": 0.006,
+   "search": 0.12,
+   "ang": 30.0,
+   "band": 0.01,
+   "min_frac": 0.4,
+   "height_hi": 0.111,
+   "track_seed": true,
+   "track_search": 0.08,
+   "track_ang": 20.0,
+   "track_margin": 0.05,
+   "rewhere": "to_in_box",
+   "keep_tracked": true,
+   "world_seed": {
+    "enabled": true,
+    "ang": 36.0,
+    "max_dev": 40.0,
+    "margin": 0.02,
+    "max_dev_tracked": 45.0
+   }
+  },
+  "rgb_heading": [
+   "car",
+   "shoe",
+   "hammer"
+  ],
+  "local_table": {
+   "enabled": true,
+   "ring_in": 0.05,
+   "ring_w": 0.08,
+   "band": 0.02,
+   "min_h": 0.009,
+   "erode_px": 1
+  },
+  "depth_scale": {
+   "enabled": true,
+   "table_z": 0.766,
+   "min_points": 2000,
+   "max_dev": 0.04,
+   "wide_fallback": true,
+   "wide_range": [
+    0.45,
+    1.6
+   ]
+  },
+  "flap_outside": {
+   "enabled": true,
+   "margin": 0.012,
+   "min_h": 0.03,
+   "lift": [
+    0.0,
+    0.02
+   ]
+  },
+  "grasp_hang_max": {
+   "shoe": 0.025
+  },
+  "hover_transit": {
+   "enabled": false,
+   "clear": 0.1
+  },
+  "direct_all_first": true,
+  "car_windshield": {
+   "enabled": true,
+   "min_dist": 40.0,
+   "max_margin": 0.05,
+   "min_score": 0.2,
+   "pad_px": 30,
+   "min_off_px": 1.0
+  },
+  "local_geom": {
+   "enabled": true,
+   "band": 0.03,
+   "min_dz": 0.003,
+   "max_dz": 0.03
+  },
+  "rotate": {
+   "enabled": true,
+   "thr": 28.0,
+   "max_rot": 2,
+   "min_actions": 90,
+   "max_turn": 50.0,
+   "target": 0.0,
+   "margin": 8.0,
+   "sweep_pad": 0.015,
+   "end_in": 0.035,
+   "step_deg": 6.0,
+   "tilts": [
+    0,
+    15,
+    30
+   ],
+   "cap": 0.012,
+   "min_frac": 0.4
+  },
+  "link_solid": {
+   "enabled": true,
+   "pad": 0.01,
+   "above_rim": 0.05,
+   "links": [
+    "link2",
+    "link3"
+   ],
+   "to_top": true,
+   "top_pad": 0.01,
+   "max_above_rim": 0.11
+  },
+  "car_rtemplate": {
+   "enabled": true,
+   "max_margin": 0.05,
+   "min_dist": 40.0,
+   "min_margin": 0.03,
+   "plane_dz": 0.02
+  },
+  "random_gate": {
+   "enabled": true,
+   "max_frac": 0.25,
+   "tol": 45,
+   "wood": [
+    153,
+    103,
+    82
+   ],
+   "overrides": {
+    "depth_scale": {
+     "enabled": true,
+     "table_z": 0.766,
+     "min_points": 2000,
+     "max_dev": 0.04,
+     "wide_fallback": true,
+     "wide_range": [
+      0.45,
+      1.6
+     ],
+     "ready_retake": true,
+     "virtual_retake": true
+    },
+    "head_hang": {
+     "enabled": true,
+     "radius": 0.045,
+     "erode": 3,
+     "table_gap": 0.04,
+     "min_points": 40,
+     "q": 0.05,
+     "min_add": 0.025,
+     "max_extra": 0.08
+    },
+    "inbox_defer": {
+     "enabled": true,
+     "max_score": 0.3
+    },
+    "relay_rescue": {
+     "enabled": true,
+     "reach": 0.52
+    },
+    "size_rescue": {
+     "enabled": true,
+     "min_score": 0.7,
+     "L_max": 0.26,
+     "W_gain": 1.5,
+     "H": {
+      "hammer": [
+       0.02,
+       0.045
+      ],
+      "car": [
+       0.025,
+       0.07
+      ],
+      "electric_toothbrush": [
+       0.015,
+       0.04
+      ],
+      "shoe": [
+       0.05,
+       0.13
+      ]
+     },
+     "L_cap": {
+      "hammer": 0.19,
+      "car": 0.19,
+      "electric_toothbrush": 0.2,
+      "shoe": 0.28
+     },
+     "plane": true,
+     "geom_min_score": 0.85
+    },
+    "f5_far_tilt": {
+     "enabled": false
+    },
+    "out_clear": 0.07,
+    "link_solid": {
+     "enabled": true,
+     "pad": 0.01,
+     "above_rim": 0.05,
+     "links": [
+      "link2",
+      "link3"
+     ]
+    },
+    "pipe_relay": {
+     "enabled": true,
+     "window": 30,
+     "d_link": 0.12,
+     "min_sep": 0.1,
+     "min_remaining": 400,
+     "search": true,
+     "search_points": 40,
+     "search_max": 6,
+     "search_other_placer": false,
+     "delays": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      80,
+      100
+     ],
+     "min_save": 30
+    },
+    "tilt_first": {
+     "enabled": true,
+     "names": [
+      "shoe",
+      "car"
+     ],
+     "passes": [
+      [
+       20
+      ],
+      [
+       10
+      ],
+      [
+       0
+      ]
+     ]
+    },
+    "pushback": {
+     "enabled": true,
+     "min_move": 0.05,
+     "trigger_r": 0.45,
+     "max_total": 2,
+     "min_remaining": 260
+    }
+   }
+  },
+  "api_front": {
+   "enabled": false,
+   "names": [
+    "car",
+    "shoe",
+    "electric_toothbrush",
+    "hammer"
+   ],
+   "max_margin": 0.06
+  },
+  "gentle_open": {
+   "enabled": true,
+   "rise_cap": 0.04
+  },
+  "home_safe": {
+   "enabled": true,
+   "cap": 0.15
+  },
+  "f4_relay_far": {
+   "enabled": true,
+   "min_gap": 0.14,
+   "extra_front": [
+    0.19
+   ]
+  },
+  "f4_over_ban": {
+   "enabled": true,
+   "pad": 0.02,
+   "z_above": 0.15,
+   "links": [
+    "link3",
+    "link4",
+    "link5",
+    "link6"
+   ]
+  },
+  "f5_far_tilt": {
+   "enabled": true,
+   "tilt_passes": [
+    [
+     30
+    ],
+    [
+     40
+    ]
+   ],
+   "fix_tilts": [
+    30,
+    40
+   ]
+  },
+  "f21": {
+   "enabled": true,
+   "relay_clear": {
+    "enabled": true,
+    "margin": 0.03,
+    "pad": 0.05,
+    "len_frac": 0.5
+   },
+   "relax_guard": {
+    "enabled": true
+   },
+   "solid_wrist": {
+    "enabled": true,
+    "links": [
+     "link4",
+     "link5"
+    ]
+   },
+   "relook": {
+    "enabled": true,
+    "act": true,
+    "min_margin": 0.0,
+    "ratio": 1.5,
+    "names": [
+     "car",
+     "shoe",
+     "electric_toothbrush"
+    ]
+   }
+  }
+ }
+}

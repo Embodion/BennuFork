@@ -1,0 +1,723 @@
+{
+ "max_stagnant_visits": 10,
+ "max_transitions": 30,
+ "skills": {},
+ "perception": {},
+ "perception_mt": {
+  "table_z": 0.765,
+  "bread_phrases": [
+   "slice of bread",
+   "bread slice"
+  ],
+  "bread_min_score": 0.03,
+  "bread_max_px": 3000,
+  "bread_min_px": 150,
+  "row_radius": 0.12,
+  "max_slices": 4,
+  "top_band": 0.015,
+  "edge_drop": 0.0,
+  "slot_phrases": [
+   "slot"
+  ],
+  "slot_min_score": 0.08,
+  "slot_min_px": 150,
+  "ring_px": 6,
+  "top_pct": 80,
+  "slot_len": [
+   0.07,
+   0.22
+  ],
+  "toaster_top_above_table": [
+   0.08,
+   0.25
+  ],
+  "merged_min_width": 0.045,
+  "lever_phrases": [
+   "lever",
+   "handle",
+   "toaster lever"
+  ],
+  "lever_min_score": 0.04,
+  "lever_max_px": 1500,
+  "body_phrases": [
+   "toaster",
+   "white box"
+  ],
+  "body_min_score": 0.1,
+  "slot_pitch_default": 0.035,
+  "divider": 0.009,
+  "lever_along": [
+   -0.17,
+   -0.07
+  ],
+  "lever_across": 0.06,
+  "slot_clear_of_bread": 0.09,
+  "slot_long_bias": 0.0095,
+  "hole_fallback": true,
+  "exclude_margin": 0.03,
+  "row_low_drop": 0.025,
+  "held_near": 0.1,
+  "held_plane_tol": 0.04,
+  "lv_step": 0.002,
+  "lv_zlo": -0.09,
+  "lv_zhi": 0.03,
+  "lv_table_clear": 0.012,
+  "lv_half": 0.02,
+  "lv_side": 0.03,
+  "lv_dark": 0.45,
+  "lv_bright": 1.35,
+  "min_top_below": 0.03,
+  "split_min_pitch": 0.03
+ },
+ "grasp_mt": {
+  "head_bias_xy": [
+   0.0096,
+   0.0
+  ],
+  "jaw_gap": 0.03,
+  "outer_bias": 0.0155,
+  "grasp_below_top": 0.02,
+  "pregrasp": 0.08,
+  "lift_above_top": 0.07,
+  "carry_above_toaster": 0.13,
+  "release_above_toaster": 0.04,
+  "close_hold": 8,
+  "open_hold": 6,
+  "tol_pos": 0.008,
+  "tol_rot": 0.06,
+  "tol_fine": 0.003,
+  "fine_max": 25,
+  "max_failures": 4,
+  "reserve_actions": 150,
+  "wrist_refine": false,
+  "wrist_band": 0.012,
+  "wrist_max_shift": 0.03,
+  "tilts": [
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   20,
+   0
+  ],
+  "wrist_pick_end": true,
+  "head_lift_check": true,
+  "still_radius": 0.012,
+  "descend_start_above": 0.015,
+  "descend_max_below": 0.035,
+  "descend_step": 0.004,
+  "descend_step_actions": 5,
+  "stall_m": 0.003,
+  "via_min_dist": 0.12,
+  "via_z": [
+   1.04,
+   1.0,
+   1.08,
+   0.97
+  ],
+  "max_joint_dev": null,
+  "insert_shifts": [
+   0.004,
+   -0.004,
+   0.008,
+   -0.008
+  ],
+  "insert_lift_back": 0.02,
+  "insert_step": 0.01,
+  "insert_stall_m": 0.006,
+  "retry_dither": [
+   0.0,
+   -0.003,
+   0.003,
+   -0.006
+  ],
+  "probe_shifts": [
+   0.0,
+   0.003,
+   -0.003,
+   0.006,
+   -0.006,
+   0.01,
+   -0.01,
+   0.014,
+   -0.014
+  ],
+  "probe_deep_below": 0.012,
+  "wrist_held": true,
+  "wrist_held_decide": true,
+  "wrist_held_score": 0.1,
+  "wrist_held_box": [
+   290,
+   60,
+   350,
+   260
+  ],
+  "wrist_held_cov": 0.5,
+  "carry_mode": "mid_rotate",
+  "rotate_step_deg": 10,
+  "skip_failed_approach": true,
+  "wrist_held_mode": "depth",
+  "wrist_depth_box": [
+   290,
+   150,
+   350,
+   330
+  ],
+  "wrist_depth_max": 0.15,
+  "aim_adapt": true,
+  "aim_in_step": 0.008,
+  "aim_out_step": 0.004,
+  "aim_range": [
+   -0.02,
+   0.012
+  ],
+  "release_deeper": 0.022,
+  "arm_bias": {
+   "right": -0.008,
+   "left": 0.0
+  },
+  "approach_block_arm_m": 0.1,
+  "safe_fail": true,
+  "held_offset": true,
+  "held_width": [
+   0.1,
+   0.135
+  ],
+  "held_max_d": 0.025,
+  "rel_pitch": {
+   "pitch": 0.037,
+   "deltas": [
+    0.0,
+    0.004,
+    -0.004
+   ],
+   "max_dev": 0.02,
+   "top_from_first": true,
+   "perp_from_det": true
+  },
+  "axis_from_first": true,
+  "lift_cap": {
+   "enabled": true,
+   "min_rise": 0.075,
+   "step": 0.01
+  },
+  "refill": {
+   "enabled": false,
+   "check_first": true,
+   "max": 2,
+   "min_actions": 250,
+   "empty_frac": 0.02
+  },
+  "rel_soft": {
+   "enabled": false,
+   "stages": [
+    [
+     0.012,
+     4
+    ],
+    [
+     0.016,
+     3
+    ]
+   ],
+   "down": 0.015,
+   "down_actions": 6,
+   "open_after": 2
+  },
+  "rel_unload": {
+   "enabled": true,
+   "up": 0.004,
+   "up_actions": 6,
+   "settle": 3,
+   "gap": 0.02,
+   "gap_hold": 4,
+   "rise": 0.05,
+   "open_after": 2
+  },
+  "ins_gap": 0.006
+ },
+ "lever_mt": {
+  "min_inserted": 0,
+  "into_face": 0.005,
+  "tilt": 35,
+  "above": 0.08,
+  "start_above": 0.025,
+  "press_depth": 0.12,
+  "step": 0.008,
+  "step_actions": 8,
+  "hold": 4,
+  "tol": 0.008,
+  "face_out": 0.022,
+  "push_actions": 10,
+  "mode": "probe",
+  "first": true,
+  "probe_out": 0.045,
+  "probe_below_top": 0.008,
+  "probe_step": 0.003,
+  "probe_step_actions": 5,
+  "probe_stall": 0.003,
+  "probe_in_max": 0.03,
+  "back_off": 0.004,
+  "no_contact_out": 0.0,
+  "retreat_out": 0.03,
+  "press_actions": 36,
+  "max_joint_jump": 0.8,
+  "max_tries": 2,
+  "search_step": 0.002,
+  "blocked_depth": 0.06,
+  "miss_depth": 0.112,
+  "wsign": -1.0,
+  "across_offsets": [
+   0.005,
+   -0.005
+  ],
+  "gap_mode": true,
+  "gap_min_len": 0.135,
+  "gap_max_w": 0.028,
+  "gap_pitch": [
+   0.045,
+   0.06
+  ],
+  "gap_jaw": 0.03,
+  "gap_across_offsets": [],
+  "retreat_slide": 0.03,
+  "retreat_up_first": true,
+  "gap_pressed_depth": 0.07,
+  "gap_partial_depth": 0.035,
+  "gap_fine_max": 25,
+  "gap_across_tol": 0.002,
+  "wp_step": 0.01,
+  "gap_along_seq": [
+   -0.109
+  ],
+  "gap_min_bracket": 0.0008,
+  "slide": true,
+  "slide_probe": 0.035,
+  "slide_press": 0.006,
+  "slide_step": 0.0005,
+  "slide_max": 0.008,
+  "slide_drop": 0.004,
+  "probe_in_max_nolever": 0.1,
+  "recheck_rounds": 1,
+  "recheck_max_actions": 650,
+  "recheck_bright_frac": 0.1,
+  "recheck_bright_drop": 0.031,
+  "recheck_dark_rise": 0.005,
+  "knob_across_fix": true,
+  "knob_fix_min": 0.004,
+  "knob_fix_max": 0.02,
+  "recheck_dark_max": 0.18,
+  "wp_step_probe": 0,
+  "press_actions_probe": 30,
+  "rescue": {
+   "trig": 0.03,
+   "tilt": null,
+   "out0": 0.008,
+   "step": 0.006,
+   "max_tries": 6,
+   "depth": 0.145,
+   "press_actions": 30,
+   "hold_max": 120,
+   "creep_every": 10,
+   "creep_min": 0.001,
+   "ok": 0.06,
+   "miss": 0.137,
+   "no_recheck": true,
+   "path_check": 0.02
+  },
+  "async": {
+   "enabled": true,
+   "min_dist": 0.25
+  },
+  "final_repress": {
+   "enabled": false,
+   "min_inserted": 2,
+   "min_left": 300
+  },
+  "gap_miss_depth": 0.13
+ },
+ "home_mt": {
+  "retries": 2,
+  "pos_ok": 0.04,
+  "rot_ok": 8.0,
+  "up_z": 1.02,
+  "above": 0.06
+ },
+ "handover_mt": {
+  "enabled": true,
+  "prefer_below_x": -0.13,
+  "left_shift": 0.01,
+  "turn_deg": -90,
+  "grip_sep": 0.04,
+  "take_gap": 0.03,
+  "approach": 0.08,
+  "retreat": 0.08,
+  "left_tilts": [
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   20
+  ],
+  "right_tilts": [
+   50,
+   65,
+   35
+  ],
+  "points": [
+   [
+    -0.12,
+    -0.12,
+    1.02
+   ],
+   [
+    -0.12,
+    -0.15,
+    1.04
+   ],
+   [
+    -0.15,
+    -0.12,
+    1.0
+   ],
+   [
+    -0.09,
+    -0.12,
+    1.02
+   ],
+   [
+    -0.12,
+    -0.2,
+    1.04
+   ],
+   [
+    -0.15,
+    -0.2,
+    1.0
+   ]
+  ],
+  "turn_joint_step": 0.06,
+  "turn_max_actions": 120,
+  "max_turn_jump": 2.5
+ },
+ "demo_mt": {
+  "enabled": true,
+  "only": false,
+  "half": 0.058,
+  "grip_depth": 0.03,
+  "carry_clear": 0.015,
+  "rel_above": 0.02,
+  "ok_depth": 0.045,
+  "deeper": 0.03,
+  "pick_lift_z": 0.98,
+  "pick_tilts": [
+   40,
+   45,
+   50,
+   55,
+   35,
+   60,
+   65
+  ],
+  "points": [
+   [
+    0.0,
+    -0.16,
+    1.04
+   ],
+   [
+    -0.025,
+    -0.16,
+    1.04
+   ],
+   [
+    0.0,
+    -0.2,
+    1.04
+   ],
+   [
+    -0.05,
+    -0.16,
+    1.04
+   ],
+   [
+    0.0,
+    -0.12,
+    1.04
+   ],
+   [
+    -0.05,
+    -0.2,
+    1.04
+   ],
+   [
+    -0.08,
+    -0.16,
+    1.02
+   ]
+  ],
+  "psi_deg": [
+   0,
+   25,
+   -25
+  ],
+  "picker_min_dot": 0.5,
+  "picker_max_z": 0.5,
+  "ins_tilts": [
+   20,
+   30,
+   40,
+   10,
+   0,
+   50
+  ],
+  "take_approach": 0.08,
+  "take_lift": 0.02,
+  "take_gap": 0.035,
+  "retreat": 0.08,
+  "turn_step_deg": 10,
+  "measure": true,
+  "face_above_tcp": 0.006,
+  "width_ok": [
+   0.09,
+   0.14
+  ],
+  "far_tol": 0.035,
+  "mid_tol": 0.03,
+  "flat_near": 0.12,
+  "ks": [
+   2
+  ],
+  "roll_fracs": [
+   0.0,
+   0.35,
+   0.7,
+   1.0
+  ],
+  "pick_lift_above": 0.09,
+  "rescue": true,
+  "max_failures": 4,
+  "ins_bias_deg": 3.0,
+  "ins_bias_max_len": 0.125,
+  "flat_ang": true,
+  "flat_t0": 88.4,
+  "flat_t_target": 94.5,
+  "flat_ang_max": 15.0,
+  "flat_ang_spread": 5.0,
+  "ins_bias_fracs": [
+   1.0,
+   0.6,
+   0.3
+  ],
+  "slot_near_first": true,
+  "ins_lever_shift": {
+   "neg_y": 0.004,
+   "pos_y": 0.004
+  },
+  "hover_fix": {
+   "enabled": false,
+   "narrow_only": true,
+   "target_off": 0.0015,
+   "iters": 2,
+   "settle": 4,
+   "width": [
+    0.1,
+    0.135
+   ],
+   "max_d": 0.025,
+   "ok": 0.0015,
+   "max_move": 0.015
+  },
+  "plan_deadline_s": 240,
+  "eye_fix": {
+   "enabled": true,
+   "narrow_only": true,
+   "target_off": 0.0015,
+   "iters": 2,
+   "settle": 3,
+   "dist": [
+    0.22,
+    0.26,
+    0.18
+   ],
+   "up": [
+    0.04,
+    0.08,
+    0.0
+   ],
+   "rolls": [
+    0,
+    180,
+    90,
+    -90,
+    45,
+    -45,
+    135,
+    -135
+   ],
+   "max_dq": 2.5,
+   "move_max": 70,
+   "width": [
+    0.095,
+    0.13
+   ],
+   "max_d": 0.025,
+   "ok": 0.0015,
+   "max_move": 0.015,
+   "aim_below": 0.03,
+   "select": "score",
+   "pct": 0.5,
+   "servo_tol": 0.001,
+   "level": {
+    "enabled": true,
+    "dead": 3.0,
+    "target": 0.0,
+    "max": 2,
+    "max_deg": 15.0,
+    "rot_tol": 0.005,
+    "max_actions": 30
+   }
+  },
+  "pre_settle": 16,
+  "ac_gate": {
+   "enabled": true,
+   "len_band": [
+    0.109,
+    0.135
+   ]
+  },
+  "take_restage": {
+   "enabled": true,
+   "home_dq": 0.05,
+   "max_ik": 2500,
+   "via_max": 60,
+   "shifts": [
+    [
+     0,
+     0,
+     -0.03
+    ],
+    [
+     0,
+     0,
+     0.03
+    ],
+    [
+     -0.03,
+     0,
+     0
+    ],
+    [
+     0.03,
+     0,
+     0
+    ],
+    [
+     0,
+     -0.03,
+     0
+    ],
+    [
+     0,
+     0.03,
+     0
+    ],
+    [
+     -0.05,
+     0,
+     -0.02
+    ],
+    [
+     0,
+     0,
+     -0.06
+    ]
+   ],
+   "via_total": 160,
+   "replay_ok": 0.03,
+   "abort_err": 0.05
+  }
+ },
+ "chain_mt": {
+  "enabled": true,
+  "stops": {
+   "3": [
+    -2.2,
+    1.77
+   ],
+   "4": [
+    -1.54,
+    1.54
+   ]
+  },
+  "max_jump": 0.8,
+  "max_joint_move": 3.5,
+  "max_ik": 900,
+  "recheck_take": true,
+  "turn_jump": 2.5,
+  "unwrap": false
+ },
+ "verify_mt": {
+  "enabled": true,
+  "api": false,
+  "min_actions": 250,
+  "stuck_h": 0.025,
+  "win_long": 0.09,
+  "win_width": 0.02,
+  "min_pts": 20,
+  "min_score": 0.03,
+  "crop_margin_px": 25,
+  "upscale_to": 640,
+  "grip_long_max": 0.03,
+  "grip_below": 0.018,
+  "default_top_above": 0.06,
+  "open_gap": 0.03,
+  "pre_above": 0.08,
+  "lift_extra": 0.02,
+  "beta_max": 50,
+  "beta_min": 8,
+  "pre_back": 0.07,
+  "pull_out": 0.04,
+  "min_h_grip": 0.02,
+  "max_rescues": 2
+ },
+ "f21": {
+  "lever": {
+   "enabled": true,
+   "band": [
+    0.005,
+    0.017
+   ],
+   "rounds": 2,
+   "max_actions": 700,
+   "gap_depth": 0.113,
+   "along_seq": [],
+   "across": {
+    "-1": 0.012,
+    "1": -0.004
+   },
+   "across_first": true
+  },
+  "tamp": {
+   "enabled": false,
+   "z_min": 0.02,
+   "min_h": 0.028,
+   "step": 0.01,
+   "step_actions": 6,
+   "stall_m": 0.006,
+   "sweep": true,
+   "sweep_from": 0.085,
+   "sweep_to": 0.03,
+   "sweep_z": 0.03,
+   "safe": 0.13,
+   "press": true,
+   "hold": 3
+  }
+ }
+}

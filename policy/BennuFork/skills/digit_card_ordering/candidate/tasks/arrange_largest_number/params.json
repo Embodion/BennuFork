@@ -1,0 +1,231 @@
+{
+ "max_stagnant_visits": 16,
+ "max_transitions": 60,
+ "reserve_for_home": 50,
+ "min_actions_per_transfer": 50,
+ "max_tries_per_digit": 3,
+ "tol_pos": 0.008,
+ "tol_rot": 0.06,
+ "tol_fine_pos": 0.003,
+ "fine_max_actions": 25,
+ "vertical_step": 0.025,
+ "travel_step": 0.06,
+ "perc": {
+  "workspace_xy": [
+   -0.5,
+   0.5,
+   -0.33,
+   0.06
+  ],
+  "min_above_table": 0.008,
+  "max_above_table": 0.035,
+  "min_pixels": 25,
+  "min_side": 0.015,
+  "max_side": 0.065,
+  "min_height": 0.009,
+  "mat_phrases": [
+   "wooden coaster",
+   "wooden disc",
+   "round wooden mat"
+  ],
+  "mat_min_score": 0.5,
+  "mat_min_diam": 0.05,
+  "mat_max_diam": 0.11,
+  "color_group_dist": 40,
+  "row_dy": 0.025,
+  "row_ddiam": 0.015,
+  "row_gap": [
+   0.06,
+   0.11
+  ],
+  "seg_mode": "auto",
+  "tie35": true,
+  "real_templates": false,
+  "seg_multi": true,
+  "seg_sam": true
+ },
+ "inspect": {
+  "view_heights": [
+   0.16,
+   0.13,
+   0.11
+  ],
+  "cam_off_hand_guess": [
+   0.0,
+   0.0,
+   -0.076
+  ],
+  "half": 0.045,
+  "res": 0.0005,
+  "head_res": 0.001,
+  "head_weight": 0.5,
+  "skip_margin": 0.15,
+  "skip_score": 0.0,
+  "find_missing": true,
+  "unique": 0.1,
+  "relook": {
+   "margin": 0.1,
+   "max": 3
+  }
+ },
+ "grasp": {
+  "tilts": [
+   0,
+   20
+  ],
+  "grasp_below_top": 0.008,
+  "grasp_min_above_table": 0.008,
+  "hand_table_clearance": 0.002,
+  "pregrasp_height": 0.08,
+  "carry_height": 0.1,
+  "release_clearance": 0.0,
+  "open_margin": 0.03,
+  "close_hold_actions": 8,
+  "open_hold_actions": 4,
+  "retreat_height": 0.06,
+  "max_joint_jump": 0.6,
+  "fine_joint_tol": 0.01,
+  "max_ik_per_plan": 110,
+  "max_approach_jump": 2.5,
+  "held_joint_step": 0.03,
+  "use_bands": true,
+  "bands": {
+   "finger_w": 0.016,
+   "flat_tol": 0.002,
+   "max_open": 0.075,
+   "w_perp": 10.0,
+   "w_span": 0.3,
+   "x_bonus": 0.03,
+   "max_perp": 0.0015
+  },
+  "inhand": {
+   "enable": false,
+   "half": 0.04,
+   "min_valid": 0.5,
+   "min_score": 0.45,
+   "max_yaw_deg": 40.0,
+   "min_yaw_deg": 5.0,
+   "max_pos": 0.03,
+   "min_pos": 0.004
+  },
+  "release": {
+   "slow": true,
+   "open_steps": 8,
+   "settle_actions": 2,
+   "retreat_step": 0.03,
+   "fast_staged": false
+  },
+  "stroke": {
+   "digits": [
+    7,
+    4
+   ],
+   "angles_deg": [
+    -35,
+    -30,
+    -25,
+    55,
+    60,
+    65
+   ],
+   "exclusive": [
+    7
+   ]
+  },
+  "retry": {
+   "angles_deg": [
+    -60,
+    -30,
+    30,
+    60
+   ]
+  },
+  "rot_carry": true
+ },
+ "skills": {
+  "home_joint_step": 0.18
+ },
+ "perception": {},
+ "staging": {
+  "spots": [
+   [
+    0.0,
+    -0.21
+   ],
+   [
+    0.0,
+    -0.25
+   ],
+   [
+    0.0,
+    -0.17
+   ],
+   [
+    0.05,
+    -0.21
+   ],
+   [
+    -0.05,
+    -0.21
+   ],
+   [
+    0.05,
+    -0.25
+   ],
+   [
+    -0.05,
+    -0.25
+   ],
+   [
+    0.05,
+    -0.17
+   ],
+   [
+    -0.05,
+    -0.17
+   ],
+   [
+    0.0,
+    -0.14
+   ]
+  ],
+  "clear": 0.07,
+  "clutter_clear": 0.05
+ },
+ "verify": {
+  "max_rounds": 2,
+  "search_radius": 0.06,
+  "fix_pos": 0.017,
+  "fix_yaw_deg": 30.0,
+  "min_area": 0.0004,
+  "min_score": 0.45,
+  "max_area": 0.0025,
+  "offmat": true,
+  "offmat_clear": 0.035,
+  "offmat_min_score": 0.3,
+  "offmat_radius": 0.09,
+  "offmat_skip_good": true,
+  "offmat_near": true,
+  "empty_pad": true,
+  "low_redo": true,
+  "low_min": -0.2
+ },
+ "refresh": {
+  "strict": true,
+  "loose_radius": 0.15,
+  "reject_margin": 0.08,
+  "free_mats": true,
+  "lost_wide": 0.4,
+  "unmatched_try": true,
+  "far_accept": 0.35,
+  "flip69": true
+ },
+ "final_push": 60,
+ "relocate": {
+  "skip_blind": true,
+  "wrist": true,
+  "ik_swap": true,
+  "min_score": 0.3,
+  "ik_ban": true
+ }
+}

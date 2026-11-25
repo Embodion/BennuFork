@@ -1,0 +1,1 @@
+from XPolicyLab.policy.play_tic_tac_toe_program.deploy import eval_one_episode, eval_one_episode_batch

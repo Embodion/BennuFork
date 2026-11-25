@@ -1,0 +1,208 @@
+{
+ "max_stagnant_visits": 4,
+ "max_transitions": 50,
+ "skills": {},
+ "perception": {},
+ "lean": {
+  "fix_margin_cls": {
+   "compact": -0.02,
+   "medium": -0.02,
+   "longest": -0.02,
+   "slim": -0.025
+  },
+  "fix_tilt_cls": {
+   "compact": 20.0,
+   "longest": 20.0
+  },
+  "above": 0.008,
+  "cav_above_floor": 0.02,
+  "fake_filter": true,
+  "fix_ignore": [
+   "margin",
+   "tilt"
+  ],
+  "fix_yaw_mod_pi": true,
+  "fix_dyaw_deg": 12.0,
+  "fix_err": 0.02,
+  "seat_raise_cls": {
+   "longest": 0.035,
+   "slim": 0.035,
+   "medium": 0.035,
+   "compact": 0.035
+  },
+  "table_z_median": true,
+  "wrist_box": true,
+  "wrist_refine_t": true,
+  "wrist_cav_above_floor": 0.02,
+  "grasp_area_off_cls": {
+   "longest": -0.014,
+   "slim": -0.0025,
+   "medium": -0.0045
+  },
+  "no_probe_cls": [
+   "medium",
+   "slim",
+   "longest"
+  ],
+  "blocked_search": true,
+  "clear_keep_before": true,
+  "rot_penalty_perp": 0.15,
+  "survey_retries": 2,
+  "tape_probe": true,
+  "tape_probe_down": 0.01,
+  "wrist_seat": true,
+  "wrist_seat_margin": 0.003,
+  "contact_lower": true,
+  "contact_down": 0.015,
+  "rgb_slots": true,
+  "over_check": true,
+  "long_back": 0.002,
+  "grasp_world_off_cls": {
+   "slim": [
+    0.0,
+    0.009
+   ],
+   "medium": [
+    0.0,
+    0.0012
+   ]
+  },
+  "handle_ref_cls": {
+   "longest": [
+    0.0085,
+    null
+   ],
+   "slim": [
+    -0.0005,
+    null
+   ]
+  },
+  "grasp_sec_step_cls": {
+   "slim": 0.002,
+   "medium": 0.001
+  },
+  "api_review": false,
+  "api_final": false,
+  "tape_relocate": true,
+  "slide_max_extra": 0.08,
+  "slide_rim_clear": 0.005,
+  "slide_own_rect": [
+   0.02,
+   0.035
+  ],
+  "slide_robot_ex": 8,
+  "slide_over_vmax": 0.03,
+  "slide_over_hold": 4,
+  "slide_desc_vmax": 0.03,
+  "tape_cdir_x": true,
+  "tape_cdir_x_wmax": 0.075,
+  "fix_skip_cls": [
+   "compact"
+  ],
+  "f4_cls": [
+   "slim",
+   "medium"
+  ],
+  "f4_clear": 0.015,
+  "f4_sweep": true,
+  "ty_cls": [
+   "compact"
+  ],
+  "ty_abs": 89.7,
+  "ty_deg": 1.5,
+  "tape_rgb_u": true,
+  "tape_rgb_h": 0.02,
+  "tape_rgb_r": 0.025,
+  "tape_rgb_max": 0.02,
+  "tape_grip_u": [
+   0.0059,
+   0.0051
+  ],
+  "tape_ctr_u": [
+   0.0064,
+   0.0052
+  ],
+  "tape_probe_more": 0.012,
+  "f8_probe_cls": [
+   "medium",
+   "slim"
+  ],
+  "f8_step": 0.003,
+  "f8_max_regrasp": 2,
+  "f8_tilt_frac": 0.5,
+  "f8_need_both": true,
+  "f8_mode": "wrist",
+  "f8_deg": 6.0,
+  "f8_margin": 0.015,
+  "f8_step_cls": {
+   "medium": 0.0015,
+   "slim": 0.0025
+  },
+  "f8_hi_deg_cls": {
+   "medium": 16.0
+  },
+  "slide_log": true,
+  "slide_graze": [
+   20,
+   0.006
+  ],
+  "slide_via": [
+   0.05,
+   0.08,
+   0.12
+  ],
+  "slide_via_cls": [
+   "medium"
+  ],
+  "pr_cls": [
+   "medium"
+  ],
+  "pr_stop": 0.012,
+  "pr_step": 0.004,
+  "pr_lift": 0.02,
+  "pr_gain": 0.002,
+  "pr_cost": 60,
+  "tbo": true,
+  "hbo_cls": [
+   "longest"
+  ],
+  "rv": true,
+  "rv_t": false,
+  "rv_lean_budget": true,
+  "rv_z_cls": {
+   "medium": 1.25
+  },
+  "rv_graise_max_cls": {
+   "longest": 0.003
+  },
+  "soa": true,
+  "rv_floor": 0.6,
+  "rv_by_hint": true,
+  "rv_rounds": 3,
+  "rv_release_z": true,
+  "rv_narrow": true,
+  "rv_fix_min": 95,
+  "rv_feat": {
+   "longest": [
+    "len",
+    0.18,
+    2.0
+   ],
+   "medium": [
+    "n",
+    13800,
+    2.0
+   ]
+  },
+  "rv_feat_shx": {
+   "medium": 0.005
+  },
+  "rv_floor_cls": [
+   "longest"
+  ],
+  "rv_pri": [
+   "longest",
+   "medium"
+  ]
+ }
+}

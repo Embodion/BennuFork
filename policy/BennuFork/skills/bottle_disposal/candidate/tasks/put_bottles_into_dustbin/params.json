@@ -1,0 +1,243 @@
+{
+ "max_stagnant_visits": 6,
+ "max_transitions": 30,
+ "lean": {
+  "table_z_default": 0.74,
+  "park_xyz": [
+   [
+    0.56,
+    -0.3,
+    0.9
+   ],
+   [
+    0.52,
+    -0.36,
+    0.92
+   ],
+   [
+    0.48,
+    -0.4,
+    0.95
+   ],
+   [
+    0.45,
+    -0.3,
+    1.0
+   ]
+  ],
+  "free_step": 0.15,
+  "carry_step": 0.12,
+  "approach_step": 0.08,
+  "home_step": 0.15,
+  "home_settle": 6,
+  "grasp_depth": 0.022,
+  "table_clear": 0.004,
+  "pre_height": 0.09,
+  "tilts": [
+   0,
+   20,
+   -20,
+   35,
+   -35
+  ],
+  "jaw_span": 0.085,
+  "close_actions": 8,
+  "open_actions": 5,
+  "drop_clear": 0.03,
+  "reserve": 30,
+  "min_item_actions": 45,
+  "max_rounds": 5,
+  "idle_clear_radius": 0.22,
+  "joint_limits_deg": [
+   [
+    -180,
+    180
+   ],
+   [
+    0,
+    180
+   ],
+   [
+    0,
+    180
+   ],
+   [
+    -90,
+    90
+   ],
+   [
+    -90,
+    90
+   ],
+   [
+    -180,
+    180
+   ]
+  ],
+  "park_q": {
+   "left": [
+    1.665,
+    1.79,
+    0.474,
+    1.317,
+    1.56,
+    0.0
+   ],
+   "right": [
+    -1.661,
+    1.79,
+    0.474,
+    1.315,
+    -1.56,
+    0.0
+   ]
+  },
+  "grasp_depth_frac": 0.55,
+  "grasp_depth_max": 0.04,
+  "carry_smooth": true,
+  "smooth_acc": 0.04,
+  "smooth_gain": 0.5,
+  "smooth_floor": 0.012,
+  "semantic_upscale": 2.0,
+  "ypref_gain": 9.0,
+  "preshape": true,
+  "preshape_margin": 0.012,
+  "finger_min": -0.01,
+  "finger_max": 0.044,
+  "roll_to_y": false,
+  "roll_min_deg": 30,
+  "roll_max_deg": 100,
+  "roll_after": 0.03,
+  "carry_keep_closing": false,
+  "blocked_dz": 0.02,
+  "pull": false,
+  "pull_gap": 0.03,
+  "pull_press": 0.012,
+  "pull_dist": 0.06,
+  "release_retreat": 0.05,
+  "place_end_margin": 0.02,
+  "nudge": false,
+  "upright_depth": 0.05,
+  "drop_from_table_edge": 0.1,
+  "place_offsets_y": [
+   0.0,
+   -0.05,
+   0.05
+  ],
+  "bin_z_min": 0.2,
+  "bin_below_table": 0.012,
+  "bin_min_points": 800,
+  "roi_x": [
+   -0.5,
+   0.65
+  ],
+  "roi_y": [
+   -0.42,
+   0.3
+  ],
+  "band_low": 0.007,
+  "band_high": 0.35,
+  "cell": 0.01,
+  "min_points": 60,
+  "max_extent": 0.32,
+  "grounded_tol": 0.045,
+  "hand_radius": 0.03,
+  "debug_frames": true,
+  "split_len": 0.25,
+  "side_grasp": true,
+  "side_frac": 0.6,
+  "side_min_above_table": 0.06,
+  "side_yaws": [
+   0,
+   25,
+   -25,
+   50,
+   -50
+  ],
+  "side_place_pitches": [
+   90,
+   70
+  ],
+  "side_lift": 0.07,
+  "side_retreat": 0.08,
+  "relay_min_gap": 0.07,
+  "relay_xs": [
+   -0.04,
+   0.0,
+   0.04,
+   0.08,
+   -0.08
+  ],
+  "relay_ys": [
+   -0.14,
+   -0.18,
+   -0.1,
+   -0.22,
+   -0.06
+  ],
+  "relay_clear_z": 0.012,
+  "upright_pre_height": 0.06,
+  "parallel_relay": true,
+  "relay_x_min": -0.02,
+  "bg_fg_x_max": -0.12,
+  "bg_carry_step": 0.08,
+  "park_back_xyz": [
+   [
+    0.28,
+    -0.46,
+    1.02
+   ],
+   [
+    0.3,
+    -0.5,
+    1.05
+   ],
+   [
+    0.26,
+    -0.42,
+    1.08
+   ],
+   [
+    0.32,
+    -0.44,
+    1.12
+   ]
+  ],
+  "park_back_max_inside": 0.0,
+  "park_lift_z": 1.0,
+  "side_keep_orientation": true,
+  "side_carry_step": 0.08,
+  "side_before_tilt": true,
+  "upright_tilt_max_h": 0.2,
+  "careful_carry_step": 0.07,
+  "careful_offset": 0.08,
+  "noik_radius": 0.015,
+  "pull_back": true,
+  "pull_back_y": 0.12,
+  "pull_back_max": 2,
+  "pull_back_tilts": [
+   0,
+   20,
+   35,
+   50,
+   65
+  ],
+  "pull_back_dists": [
+   0.12,
+   0.08,
+   0.05
+  ],
+  "side_wide_h": 0.2,
+  "side_wide_l": 0.058,
+  "side_frac_wide": 0.42,
+  "pull_back_fracs": [
+   0.25,
+   0.0,
+   -0.25
+  ],
+  "side_pre_back": 0.1,
+  "pull_back_x": 0.45,
+  "pull_back_tx": 0.2,
+  "pull_back_ty": -0.1
+ }
+}

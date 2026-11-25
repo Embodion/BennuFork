@@ -1,0 +1,12 @@
+policy_name: BennuFork
+protocol: ws
+host: localhost
+port: null
+bench_name: null
+task_name: null
+ckpt_name: bennufork_v1
+env_cfg_type: null
+seed: null
+action_type: ee
+gpu_id: null
+eval_batch: false

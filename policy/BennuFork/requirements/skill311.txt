@@ -1,0 +1,13 @@
+# pinned from the interpreter the skills were evaluated with (pip freeze, 2026-10-27): dev's robodojo-policy runtime (py3.11)
+annotated_types==0.8.0
+h5py==3.16.0
+msgpack==1.2.3
+msgpack_numpy==0.4.8
+numpy==1.26.0
+opencv_python_headless==4.11.0.86
+pydantic==2.13.5
+pydantic_core==2.46.5
+pyyaml==6.0.3
+typing_extensions==4.16.0
+typing_inspection==0.4.4
+websockets==15.0.1

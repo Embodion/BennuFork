@@ -1,0 +1,11 @@
+{
+ "max_stagnant_visits": 8,
+ "max_transitions": 70,
+ "skills": {},
+ "perception": {},
+ "bowls": {
+  "recover": true,
+  "fail_near": true,
+  "place_deep": true
+ }
+}

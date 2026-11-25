@@ -1,0 +1,110 @@
+{
+ "max_stagnant_visits": 4,
+ "max_transitions": 60,
+ "skills": {
+  "home_joint_step": 0.2
+ },
+ "perception": {},
+ "mugs": {
+  "insert_dz": 0.0,
+  "probe": false,
+  "search_offsets": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.007,
+    0.0
+   ],
+   [
+    -0.007,
+    0.0
+   ]
+  ],
+  "leans_top": [
+   0,
+   15,
+   -15
+  ],
+  "grasp_angles": [
+   30.0,
+   -30.0,
+   40.0,
+   -40.0
+  ],
+  "leans": [
+   0,
+   15
+  ],
+  "turn_joint_arms": [
+   "left",
+   "right"
+  ],
+  "wide": true,
+  "free_by_count": true,
+  "reorient": false,
+  "mug_memory": true,
+  "deadline_continue": true,
+  "plan_deadline_s": 150.0,
+  "capture": false,
+  "wrist_align": false,
+  "wa_near": false,
+  "slot_z_frac": 0.58,
+  "restage": false,
+  "reorient_max": 3,
+  "reorient_deadline_s": 90.0,
+  "tovl_last": true,
+  "prestage": true,
+  "prestage_wide": true,
+  "prestage_deltas": [
+   0,
+   60,
+   -60
+  ],
+  "push_d": 0.045,
+  "push_pole_clear": -1.0,
+  "push_max_actions": 6,
+  "close_settle": 7,
+  "open_settle": 8,
+  "approach_joint_step": 0.16,
+  "prestage_nofeas": true,
+  "prestage_max": 3,
+  "rack_box": [
+   -0.25,
+   0.25,
+   -0.03,
+   0.1
+  ],
+  "tip_sym": true,
+  "r_body": 0.9,
+  "s_body": 0.005,
+  "pre_out_body": 0.02,
+  "rnd_gate_h": 0.33,
+  "lift_up": 0.08,
+  "rnd_over": {
+   "plate_clear": -0.03,
+   "seen_targeted_only": true,
+   "plate_clear_strict": -0.03,
+   "tovl_last": false,
+   "grasp_angles": [
+    40.0,
+    -40.0
+   ],
+   "empty_relax_score": null
+  },
+  "hd_face_cos": -0.3,
+  "api_tc": false,
+  "api_tc_low": false,
+  "api_tc_putback": false,
+  "empty_relax_score": 0.2,
+  "lift_slow_d": 0.03,
+  "lift_slow_step": 0.008,
+  "gp_log": false,
+  "ph_log": true,
+  "carry_joint": 2.5,
+  "carry_joint_step": 0.08,
+  "tl": true,
+  "ra": true
+ }
+}

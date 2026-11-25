@@ -1,0 +1,1 @@
+9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e  ${RSI_PKG}/services_pinned/eval_sam3_grounding/third_party/sam3_weights/sam3.pt

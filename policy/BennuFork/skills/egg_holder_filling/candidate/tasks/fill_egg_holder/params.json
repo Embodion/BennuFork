@@ -1,0 +1,72 @@
+{
+ "max_stagnant_visits": 4,
+ "max_transitions": 50,
+ "skills": {},
+ "perception": {},
+ "lean": {
+  "smooth": true,
+  "grasp_stall": 0.002,
+  "place_chk": [
+   "up",
+   "out"
+  ],
+  "grasp_shift_arm": {
+   "right": -0.005
+  },
+  "gv_img": false,
+  "gv_img_held": false,
+  "max_egg_attempts": 10,
+  "gv_obj_held": true,
+  "scan": {
+   "hole_fit": true,
+   "hole_aim": [
+    0.004,
+    -0.003
+   ]
+  },
+  "lie_fix": "push",
+  "lie_pca": true,
+  "lie_rounds": 4,
+  "lie_cost": 35,
+  "lie_max": 2,
+  "lie_shift": 0.014,
+  "wall": true,
+  "wall_open": 0.055,
+  "api_audit": false,
+  "api_max_calls": 5,
+  "api_rg_min_left": 200,
+  "api_leave_lying": false,
+  "api_drop": false,
+  "home_reserve_actions": 30,
+  "drop_skip": true,
+  "lid_chk_skip": "fix",
+  "last_relax": {
+   "lift": 0.07,
+   "lean": 40.0,
+   "spins": [
+    90.0,
+    -90.0
+   ],
+   "min_left": 200
+  },
+  "lie_rg": {
+   "rounds": [
+    0
+   ],
+   "min_left": 220
+  },
+  "f21": {
+   "shift2": {
+    "tries": 2,
+    "stall": 0.012,
+    "rim_cap": 0.048,
+    "yaws": [
+     1.5708,
+     -1.5708
+    ],
+    "safe": true,
+    "alt": false
+   }
+  }
+ }
+}

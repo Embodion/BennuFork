@@ -1,0 +1,2352 @@
+{
+ "schema": "bennufork.capability-memory/v1",
+ "capabilities": [
+  {
+   "id": "garment_folding",
+   "description": "Fold a long-sleeved garment lying on an uncluttered table: sleeves inward, then the body.",
+   "object_cues": [
+    "clothes"
+   ],
+   "action_cues": [
+    "fold"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/cloth_folding",
+    "model_module": "XPolicyLab.policy.PGFOLDObsd.model",
+    "pythonpath": [
+     "${SKILLS}/cloth_folding"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "PG_FOLD_DEPTH_SOURCE": "model"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "wrist_check": 1,
+     "tube_max": 0.09,
+     "sleeve_out_frac": 0.67,
+     "wrist_near": 0.08,
+     "wrist_min": 0.3,
+     "diag_angle": 30,
+     "trail_scale": 0,
+     "program_mode": "fold_clothes"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "cloth_folding"
+   },
+   "scene_condition": "clean"
+  },
+  {
+   "id": "screw_fastening",
+   "description": "Insert colored screws into nuts of the same color and turn them tight.",
+   "object_cues": [
+    "screw",
+    "nut"
+   ],
+   "action_cues": [
+    "insert",
+    "tighten"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/screw_fastening",
+    "model_module": "XPolicyLab.policy.PGSCREWX.model",
+    "pythonpath": [
+     "${SKILLS}/screw_fastening"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "fasten_screws"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "screw_fastening"
+   }
+  },
+  {
+   "id": "conveyor_matching",
+   "description": "Remember the first object passing on a conveyor and later pick the matching object.",
+   "object_cues": [
+    "conveyor",
+    "first object",
+    "matching object"
+   ],
+   "action_cues": [
+    "remember",
+    "pick"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/conveyor_matching",
+    "model_module": "XPolicyLab.policy.PGCONVMEM.model",
+    "pythonpath": [
+     "${SKILLS}/conveyor_matching"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "match_and_pick_from_conveyor"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "conveyor_matching"
+   }
+  },
+  {
+   "id": "plug_insertion",
+   "description": "Grasp a charger plug and insert it into a socket of a power strip.",
+   "object_cues": [
+    "charger",
+    "power strip"
+   ],
+   "action_cues": [
+    "plug"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/charger_plugging",
+    "model_module": "XPolicyLab.policy.PGINSERTX.model",
+    "pythonpath": [
+     "${SKILLS}/charger_plugging"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "key_sam_min": 0.25,
+     "strip_agree": 0,
+     "ch_press_guard": 0,
+     "strip_any_cam": 1,
+     "ch_excl_rect": 1,
+     "strip_yaw_look": 1,
+     "ch_retake": 0.376,
+     "ch_top_const": 1,
+     "ch_roll_flip": 1,
+     "program_mode": "plug_in_charger"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "charger_plugging"
+   }
+  },
+  {
+   "id": "coin_insertion",
+   "description": "Pick a coin out of its holder and insert it through a narrow slot.",
+   "object_cues": [
+    "coin",
+    "holder"
+   ],
+   "action_cues": [
+    "pick up",
+    "insert"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/coin_depositing",
+    "model_module": "XPolicyLab.policy.PGINSERTX.model",
+    "pythonpath": [
+     "${SKILLS}/coin_depositing"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "key_sam_min": 0.25,
+     "strip_any_cam": 0,
+     "strip_agree": 0,
+     "coin_xn_mm": 1.2,
+     "coin_repinch_xn_mm": 0.8,
+     "coin_zguess_const": 1,
+     "coin_along_guard_mm": 5,
+     "coin_top_fixed": 1,
+     "coin_holder_ctr": 1,
+     "coin_fast": 1,
+     "coin_slit_relook": 1,
+     "coin_late_trim": 0,
+     "coin_press": 0,
+     "coin_lift_step": 0,
+     "coin_n0_guard": 1,
+     "coin_lean": 2,
+     "coin_lean_xn": 1,
+     "coin_late": 2,
+     "coin_slit_relook2": 1,
+     "coin_rp_late": 1,
+     "program_mode": "deposit_coin"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "coin_depositing"
+   }
+  },
+  {
+   "id": "key_handover_insertion",
+   "description": "Pick up a key, hand it to the other gripper, insert it into a keyhole and turn it.",
+   "object_cues": [
+    "key",
+    "keyhole"
+   ],
+   "action_cues": [
+    "pick up",
+    "hand it over",
+    "insert",
+    "turn"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/key_insertion",
+    "model_module": "XPolicyLab.policy.PGINSERTX.model",
+    "pythonpath": [
+     "${SKILLS}/key_insertion"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "key_sam_min": 0.25,
+     "strip_any_cam": 0,
+     "strip_agree": 0,
+     "api_findkey": 0,
+     "api_relocate": 0,
+     "api_insert": 0,
+     "press_frames": 0,
+     "slot_top_const": 1,
+     "key_face_tol": 0.004,
+     "key_k_close": 1,
+     "key_step_ins": 0,
+     "key_chir": 1,
+     "key_late": 1,
+     "key_yaw2": 1,
+     "key_rpfast": 1,
+     "key_relook": 1,
+     "key_tipcal": 1,
+     "key_retake": 0,
+     "key_teeth_rgb": 0,
+     "key_firm": 1,
+     "key_rwalk": 1,
+     "key_j6turn": 2.4,
+     "key_bl_droop": 7,
+     "key_drop": 0,
+     "key_seat": 1,
+     "key_bin_guard": 0,
+     "key_bpitch": 12.5,
+     "key_top_const": 1,
+     "key_rgbfind": 1,
+     "key_rwalk_adapt": 0,
+     "key_pinch_tip": 0,
+     "key_rwalk_first": 0.016,
+     "program_mode": "insert_key"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "key_insertion"
+   }
+  },
+  {
+   "id": "tube_rack_insertion",
+   "description": "Pick up test tubes one by one and insert them upright into a rack.",
+   "object_cues": [
+    "tubes",
+    "rack"
+   ],
+   "action_cues": [
+    "insert"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/tube_insertion",
+    "model_module": "XPolicyLab.policy.PGERSI.model",
+    "pythonpath": [
+     "${SKILLS}/tube_insertion"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "PG_ERSI_SWITCHES": "soft_retain=1,soft_capx=1,retry_arm=1,transfer=1,raise_stall=1,fast_transit=1,early_center=1,soft_grasp=1,track_upgrade=1,far_lean=1,relay_view_shift=1,soft_enroll=1,narrow_descent=1,deep_release=1,relay_center_keep=1,fast_home=0,lip_slip=1,lip_low=0,lip_accum=0"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "insert_tubes"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "tube_insertion"
+   }
+  },
+  {
+   "id": "placement_order_imitation",
+   "description": "Watch the order in which objects are placed, remember it, and place matching objects into the basket in the same order.",
+   "object_cues": [
+    "object placement order",
+    "basket"
+   ],
+   "action_cues": [
+    "observe",
+    "remember",
+    "place"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/sequence_imitation",
+    "model_module": "XPolicyLab.policy.PGSORTINGOBSD.model",
+    "pythonpath": [
+     "${SKILLS}/sequence_imitation"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "pair_height_weight": 0.5,
+     "dedupe_world": 1,
+     "hand_clear": 0,
+     "jaws_clear": 1,
+     "handed_keepout": 1,
+     "wait_fine": 1,
+     "fast_home": 1,
+     "resched_now": 1,
+     "left_first": 1,
+     "sync_watch": 1,
+     "carry_fast": 0,
+     "approach_fast": 0,
+     "program_mode": "imitate_sorting_sequence"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "sequence_imitation"
+   }
+  },
+  {
+   "id": "multi_bottle_pouring",
+   "description": "Pour from several colored bottles into colored bowls following a stated bottle-to-bowl pairing.",
+   "object_cues": [
+    "liquid",
+    "bottle",
+    "bowl",
+    "first",
+    "second",
+    "third"
+   ],
+   "action_cues": [
+    "pour"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/language_pouring",
+    "model_module": "XPolicyLab.policy.PGPOURX.model",
+    "pythonpath": [
+     "${SKILLS}/language_pouring"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "model_bowl_top": "median",
+     "model_bottle_neck": "min",
+     "park_step": 0.012,
+     "park_short": 1,
+     "park_short_high": 0.16,
+     "park_short_wait": 4,
+     "fast_squeeze_pour": 1,
+     "fast_squeeze_hold_steps": 5,
+     "program_mode": "pour_by_language"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "language_pouring"
+   }
+  },
+  {
+   "id": "cup_to_vase_pouring",
+   "description": "Lift a cup filled with balls and pour the balls into a narrow vase.",
+   "object_cues": [
+    "balls",
+    "cup",
+    "vase"
+   ],
+   "action_cues": [
+    "pour"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/ball_pouring",
+    "model_module": "XPolicyLab.policy.PGPOURX.model",
+    "pythonpath": [
+     "${SKILLS}/ball_pouring"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "model_cup_floor": 1,
+     "park": 0,
+     "place_stall_release": 1,
+     "sing_w": 0.004,
+     "sing_deg": 35,
+     "tilt_stall_go": 3,
+     "place_retry": 0.05,
+     "place_gap": 0.07,
+     "plan_retry": 5,
+     "place_gap_wide": 0.04,
+     "lip_back": 0.005,
+     "vase_med3": 1,
+     "vase_2view": 1,
+     "vase_look": 1,
+     "vase_passive": 0,
+     "vase_2view_aim_only": 1,
+     "relay": 1,
+     "relay_vx": 0.12,
+     "relay_dx": 0.45,
+     "relay_cx": 0.08,
+     "relay_park": 1,
+     "relay_quick": 1,
+     "relay_place_step": 0.009,
+     "relay_gyaw": 30,
+     "relay_ready_side": 0.12,
+     "relay_ready_up": 0.15,
+     "relay_cross_pitch": 0.04,
+     "joint_ik": 3,
+     "relay_reloc_max": 0.022,
+     "model_cup_radius": 0,
+     "quick_pour": 0,
+     "stall_right": 0,
+     "park_all": 0,
+     "jik_latch": 0,
+     "grasp_avoid_vase": 0,
+     "narrow_r": 0,
+     "relay_close_pitch": 0,
+     "relay_near_pitch": 0.471,
+     "program_mode": "pour_balls_into_vase"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "ball_pouring"
+   }
+  },
+  {
+   "id": "bottle_to_cup_pouring",
+   "description": "Grasp a bottle, carry it over a cup and pour its liquid into the cup.",
+   "object_cues": [
+    "liquid",
+    "bottle",
+    "cup"
+   ],
+   "action_cues": [
+    "pour"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/liquid_pouring",
+    "model_module": "XPolicyLab.policy.PGPOUROBSD.model",
+    "pythonpath": [
+     "${SKILLS}/liquid_pouring"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "depth_track": 1,
+     "depth_track_gate": 12,
+     "depth_track_gate_n": 2,
+     "depth_track_multi": 2,
+     "depth_track_arms": "right",
+     "depth_track_tilt": "rgb",
+     "depth_track_hybrid": 1,
+     "depth_lip_dx": 0,
+     "depth_lip_dy": 0,
+     "grasp_xy_wrist": 1,
+     "lip_target_y_right": 0,
+     "bottle_fixed_r": 0,
+     "depth_track_gate_track": 0,
+     "open_pour_lag": -1,
+     "program_mode": "pour_liquid_into_cup"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "liquid_pouring"
+   }
+  },
+  {
+   "id": "conveyor_picking_by_image",
+   "description": "Lift a basket, identify the object on a moving conveyor that matches a shown image, and place it into the basket.",
+   "object_cues": [
+    "basket",
+    "conveyor",
+    "target object"
+   ],
+   "action_cues": [
+    "lift",
+    "identify"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/conveyor_picking_by_image",
+    "model_module": "XPolicyLab.policy.PGCONVEYOR.model",
+    "pythonpath": [
+     "${SKILLS}/conveyor_picking_by_image"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "F21_OPTS": "m24=1",
+     "F12_OPTS": "m24=1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "api_ident": 0,
+     "api_v2": 1,
+     "api_max": 5,
+     "api_x_lo": -0.7,
+     "api_x_hi": -0.4,
+     "api_recheck_dx": 0.1,
+     "wrist_align": 1,
+     "api_unsure_wait": 1,
+     "track_lock": 1,
+     "wa_band": 0,
+     "obj_max_h": 0.25,
+     "mid_xy": 0,
+     "wrist_h": 0,
+     "grip_hold": 1,
+     "basket_verify": 0.09,
+     "basket_yield": 0,
+     "api_timeout": 75,
+     "close_blocked": 0,
+     "shape_mode": 1,
+     "flat_yaw": 1,
+     "v_guard": 0.1,
+     "b2h": 1,
+     "b2h_rel": 0.02,
+     "b2h_in": 0,
+     "b2h_x_min": -0.12,
+     "b2h_back": 0,
+     "reach_soft": 0,
+     "hv": 1,
+     "hv_lock": 1,
+     "hv_small": 1,
+     "program_mode": "pick_from_conveyor_by_image"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "conveyor_picking_by_image"
+   }
+  },
+  {
+   "id": "planar_pushing",
+   "description": "Push a T-shaped block across an uncluttered table until it matches a T-shaped target pad.",
+   "object_cues": [
+    "t shaped block",
+    "t shaped pad"
+   ],
+   "action_cues": [
+    "push",
+    "align"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/pushing",
+    "model_module": "XPolicyLab.policy.PGWGX.model",
+    "pythonpath": [
+     "${SKILLS}/pushing"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "pt_pad": "gray",
+     "pt_small_gain": 0,
+     "pt_t_split": 0,
+     "pt_finish": 0,
+     "pt_tilt_guard": 0,
+     "api_ground": 0,
+     "pt_descend_z": 0.01,
+     "pt_tol_mm": 4.5,
+     "pt_tol_deg": 4.5,
+     "pt_park_fast": 1,
+     "pt_open_steps": 8,
+     "pt_ang": "mirror",
+     "pt_chunk": 3,
+     "pt_chunk_legs": 1,
+     "pt_chunk_last": 1,
+     "pt_home_by": 455,
+     "pt_preroll": 1,
+     "pt_late_mm": 6.0,
+     "pt_creep": 0,
+     "pt_hi_pinch": 1,
+     "pt_hi_exit": 2,
+     "program_mode": "push_T"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "pushing"
+   },
+   "scene_condition": "clean"
+  },
+  {
+   "id": "planar_pushing_cluttered",
+   "description": "Push a T-shaped block onto a T-shaped target pad on a re-textured table among distractor objects.",
+   "object_cues": [
+    "t shaped block",
+    "t shaped pad"
+   ],
+   "action_cues": [
+    "push",
+    "align"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/pushing_cluttered",
+    "model_module": "XPolicyLab.policy.PGWGX.model",
+    "pythonpath": [
+     "${SKILLS}/pushing_cluttered"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "pt_pad": "flat",
+     "pt_small_gain": 1,
+     "pt_t_split": 1,
+     "pt_finish": 0,
+     "pt_tilt_guard": 0,
+     "api_ground": 0,
+     "pt_descend_z": 0.01,
+     "pt_tol_mm": 4.0,
+     "pt_tol_deg": 4.5,
+     "pt_reach_max": 0.47,
+     "pt_yaw_prior": 1,
+     "pt_pos_prior": 1,
+     "pt_avg": 3,
+     "pt_survey": 3,
+     "pt_ang": "mirror",
+     "pt_fine_ga": 0.01,
+     "pt_fine_slz": 0.011,
+     "pt_cz": 0.001,
+     "pt_cz_scope": "all",
+     "pt_sg_tip": 0.002,
+     "pt_sg_a": 1.0,
+     "pt_sg_b": 0.0005,
+     "pt_pad_ring": 20,
+     "pt_sv_tpad": 0.04,
+     "pt_sv_relook": 3,
+     "program_mode": "push_T_random"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "pushing_cluttered"
+   },
+   "scene_condition": "cluttered"
+  },
+  {
+   "id": "garment_folding_cluttered",
+   "description": "Fold a long-sleeved garment on a re-textured table among distractor objects: sleeves inward, then the body.",
+   "object_cues": [
+    "clothes"
+   ],
+   "action_cues": [
+    "fold"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/cloth_folding_cluttered",
+    "model_module": "XPolicyLab.policy.PGFOLDObsd.model",
+    "pythonpath": [
+     "${SKILLS}/cloth_folding_cluttered"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "PG_FOLD_DEPTH_SOURCE": "model"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "wrist_check": 1,
+     "extent_guard": 1,
+     "body_retract": 0.06,
+     "hem_roll_flip": 110,
+     "hem_redo": 3,
+     "redo_drill": 0,
+     "redo_edge": 0,
+     "tube_max": 0.09,
+     "sleeve_out_frac": 0.67,
+     "wrist_near": 0.08,
+     "wrist_min": 0.3,
+     "diag_angle": 30,
+     "trail_scale": 0,
+     "max_span": 0.8,
+     "side_max": 1.4,
+     "miss_near": 0.16,
+     "held_near": 0.25,
+     "program_mode": "fold_clothes_random"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "cloth_folding_cluttered"
+   },
+   "scene_condition": "cluttered"
+  },
+  {
+   "id": "mallet_striking",
+   "description": "Grasp a mallet and strike a row of xylophone bars in order from left to right.",
+   "object_cues": [
+    "mallet",
+    "xylophone keys",
+    "xylophone"
+   ],
+   "action_cues": [
+    "pick up",
+    "strike"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/xylophone_striking",
+    "model_module": "XPolicyLab.policy.PGWGX.model",
+    "pythonpath": [
+     "${SKILLS}/xylophone_striking"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "xy_ikplan": 1,
+     "xy_arm_any": 1,
+     "xy_ladder": 1,
+     "xy_wrist_ball": 0,
+     "xy_short_grip": 1,
+     "xy_key_orient": 1,
+     "program_mode": "play_Xylophone"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "xylophone_striking"
+   }
+  },
+  {
+   "id": "pen_holder_filling",
+   "description": "Hold a pen holder with one gripper and place all pens into it with the other.",
+   "object_cues": [
+    "pen holder",
+    "pens"
+   ],
+   "action_cues": [
+    "hold",
+    "place"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/pen_holder_filling",
+    "model_module": "XPolicyLab.policy.PGPENHOLDER.model",
+    "pythonpath": [
+     "${SKILLS}/pen_holder_filling"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR",
+     "PG_POUR_RUN_DIR",
+     "PG_SORTING_RUN_DIR",
+     "PG_FOLD_RUN_DIR",
+     "PG_POURX_RUN_DIR",
+     "PG_CONVEYOR_RUN_DIR",
+     "PG_ERSI_RUN_DIR"
+    ],
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "pen_drop_clear": -0.04,
+     "pen_rgb_down": 1,
+     "pen_near_dx": 0.12,
+     "pen_slip_check": 1,
+     "pen_end_psi": 1,
+     "pen_push_fix": 1,
+     "pen_last_thin": 1,
+     "pen_regrip_miss": 1,
+     "pen_near_tilt": 0,
+     "pen_short_fix": 1,
+     "pen_short_L": 0.1,
+     "pen_short_hang": 0.11,
+     "pen_edge_push": 1,
+     "pen_edge_op": 0.612,
+     "pen_free_near": 0.075,
+     "pen_free_near_y": -0.135,
+     "pen_miss_retry": 1,
+     "pen_miss_by": 760,
+     "pen_top_fix": 1,
+     "pen_top_tol": 0.008,
+     "pen_recount": 1,
+     "pen_recount_by": 800,
+     "pen_recount_last": 880,
+     "pen_recount_x": 0.22,
+     "pen_recount_bank": 1,
+     "pen_recount_right": 1,
+     "pen_recount_split": 0.0,
+     "pen_recount_hmin": 0.085,
+     "pen_wall_slot": 1,
+     "pen_wall_r": 0.016,
+     "pen_wall_from": 2,
+     "pen_wall_tops": 1,
+     "pen_lean": 0,
+     "pen_tilt": 1,
+     "pen_tilt_deg": 30,
+     "pen_tilt_lift": 0.025,
+     "pen_tilt_r": 0.01,
+     "pen_tilt_fan": 0.008,
+     "pen_tilt_d": 0.04,
+     "pen_tilt_d2": 0.025,
+     "pen_tilt_grip": 1,
+     "pen_tilt_pre": 0.06,
+     "pen_lean_grip": 1,
+     "pen_seat": 1,
+     "pen_seat_bias": 0,
+     "pen_seat_r": 0.01,
+     "pen_seat_wc": 0.0,
+     "pen_seat_wc_from": 2,
+     "pen_reach": 1,
+     "pen_reach_soft": 0.5,
+     "pen_reach_goal": 0.49,
+     "pen_reach_th2": 55,
+     "pen_reach_th3": 50,
+     "pen_reach_shift": 1,
+     "pen_reach_hang": 0.07,
+     "pen_reach_up_th": 55,
+     "pen_reach_free": 0,
+     "pen_tilt_step": 15,
+     "pen_reach_end": 100,
+     "pen_reach_low": 4.5,
+     "pen_reach_low_h": 0.03,
+     "pen_reach_ik": 5.2,
+     "pen_reach_ik_goal": 4.6,
+     "pen_tilt_end": 1,
+     "pen_reach_lean": 15,
+     "pen_reach_lean_z": 0.0,
+     "pen_reach_lean_w": 0.016,
+     "pen_reach_lean_k": 0.6,
+     "pen_reach_ik_ns": 0.6,
+     "pen_tilt_long": 0.011,
+     "pen_tilt_long1": 1,
+     "program_mode": "fill_pen_holder"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "pen_holder_filling"
+   }
+  },
+  {
+   "id": "digit_card_ordering",
+   "description": "Rearrange digit cards from left to right so that they read the largest possible number.",
+   "object_cues": [
+    "numbers",
+    "largest possible number"
+   ],
+   "action_cues": [
+    "arrange"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/digit_card_ordering",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/digit_card_ordering/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/digit_card_ordering/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "arrange_largest_number"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "digit_card_ordering"
+   }
+  },
+  {
+   "id": "tower_building",
+   "description": "Build a tower by stacking wooden blocks and wooden boards in alternation.",
+   "object_cues": [
+    "tower",
+    "wooden blocks",
+    "wooden boards"
+   ],
+   "action_cues": [
+    "build"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/tower_building",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/tower_building/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/tower_building/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "build_tower"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "tower_building"
+   }
+  },
+  {
+   "id": "category_sorting",
+   "description": "Sort table objects by their category into three baskets.",
+   "object_cues": [
+    "objects",
+    "category",
+    "baskets"
+   ],
+   "action_cues": [
+    "sort"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/object_classification",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/object_classification/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/object_classification/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "classify_objects"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "object_classification"
+   }
+  },
+  {
+   "id": "instructed_basket_sorting",
+   "description": "Put objects of the named kinds into the left, middle and right baskets as instructed.",
+   "object_cues": [
+    "objects",
+    "left basket",
+    "middle basket",
+    "right basket"
+   ],
+   "action_cues": [
+    "put"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/language_object_classification",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/language_object_classification/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/language_object_classification/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "classify_objects_by_language"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "language_object_classification"
+   }
+  },
+  {
+   "id": "egg_transfer",
+   "description": "Move eggs one by one from a basket into the cups of an egg holder.",
+   "object_cues": [
+    "eggs",
+    "basket",
+    "egg holder"
+   ],
+   "action_cues": [
+    "place"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/egg_holder_filling",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/egg_holder_filling/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/egg_holder_filling/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "fill_egg_holder"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "egg_holder_filling"
+   }
+  },
+  {
+   "id": "named_object_lifting",
+   "description": "Pick up the named object and lift it a fixed height above the table.",
+   "object_cues": [
+    "by 10 cm"
+   ],
+   "action_cues": [
+    "pick up"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/general_pick_and_place",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/general_pick_and_place/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/general_pick_and_place/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "general_pickup"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "general_pick_and_place"
+   }
+  },
+  {
+   "id": "mug_hanging",
+   "description": "Pick up mugs and hang them by their handles on the hooks of a mug rack on an uncluttered table.",
+   "object_cues": [
+    "mugs",
+    "mug rack"
+   ],
+   "action_cues": [
+    "hang"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/mug_hanging",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/mug_hanging/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/mug_hanging/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "hang_mugs"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "mug_hanging"
+   },
+   "scene_condition": "clean"
+  },
+  {
+   "id": "toaster_operation",
+   "description": "Put two slices of bread into a toaster and operate the toaster.",
+   "object_cues": [
+    "slices of bread",
+    "toaster"
+   ],
+   "action_cues": [
+    "pick up",
+    "place"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/toast_making",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/toast_making/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/toast_making/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}",
+     "F21_OPTS": "f26_uw=1,f26_rim=1,f26_dp=1,f26_lw=1",
+     "F12_OPTS": "f26_uw=1,f26_rim=1,f26_dp=1,f26_lw=1"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "make_toast"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "toast_making"
+   }
+  },
+  {
+   "id": "desk_organization",
+   "description": "Put desk items in their places: the alarm clock on the drawer, the figurine on its stand, and so on.",
+   "object_cues": [
+    "alarm clock",
+    "drawer",
+    "figurine",
+    "stand"
+   ],
+   "action_cues": [
+    "place",
+    "put"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/table_organization",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/table_organization/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/table_organization/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "organize_table"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "table_organization"
+   }
+  },
+  {
+   "id": "oriented_box_packing",
+   "description": "Place every object into a box, each with its front side facing a given direction.",
+   "object_cues": [
+    "objects",
+    "box",
+    "front sides"
+   ],
+   "action_cues": [
+    "place"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/box_packing",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/box_packing/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/box_packing/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "pack_objects_into_box"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "box_packing"
+   }
+  },
+  {
+   "id": "ring_stacking",
+   "description": "Place every piece of a stacking toy onto the peg that fits it.",
+   "object_cues": [
+    "stacking toy pieces",
+    "pegs"
+   ],
+   "action_cues": [
+    "place"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/ring_stacking",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/ring_stacking/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/ring_stacking/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "play_stacking_toy"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "ring_stacking"
+   }
+  },
+  {
+   "id": "bottle_disposal",
+   "description": "Pick up bottles and throw them into a dustbin.",
+   "object_cues": [
+    "bottles",
+    "dustbin"
+   ],
+   "action_cues": [
+    "pick up",
+    "throw"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/bottle_disposal",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/bottle_disposal/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/bottle_disposal/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "put_bottles_into_dustbin"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "bottle_disposal"
+   }
+  },
+  {
+   "id": "textured_block_stacking",
+   "description": "Stack three blocks with different surface textures into one tower.",
+   "object_cues": [
+    "three blocks",
+    "different textures"
+   ],
+   "action_cues": [
+    "stack"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/block_stacking",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/block_stacking/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/block_stacking/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "stack_blocks"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "block_stacking"
+   }
+  },
+  {
+   "id": "instructed_color_stacking",
+   "description": "Stack colored blocks bottom to top in the stated color order.",
+   "object_cues": [
+    "blocks",
+    "bottom to top",
+    "order"
+   ],
+   "action_cues": [
+    "stack"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/language_block_stacking",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/language_block_stacking/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/language_block_stacking/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "stack_blocks_by_language"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "language_block_stacking"
+   }
+  },
+  {
+   "id": "bowl_nesting",
+   "description": "Stack three bowls into each other.",
+   "object_cues": [
+    "three bowls"
+   ],
+   "action_cues": [
+    "stack"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/bowl_stacking",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/bowl_stacking/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/bowl_stacking/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "stack_bowls"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "bowl_stacking"
+   }
+  },
+  {
+   "id": "laptop_and_headphone_storage",
+   "description": "Hang headphones on their stand and close the lid of a laptop.",
+   "object_cues": [
+    "headphones",
+    "headphone stand",
+    "laptop"
+   ],
+   "action_cues": [
+    "hang",
+    "close"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/laptop_and_headphone_storage",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/laptop_and_headphone_storage/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/laptop_and_headphone_storage/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}",
+     "F21_OPTS": "f22_k=1,f22_l=1,f22_b=1,f22_f=1,f22_b_lift=2,f22_k_ov=.036,f22_k_ov_min=.01,f22_k_rack_pf=1,f22_p=1,f22_lid_alt=1,f22_k_ns=.04,f22_hl=1,f22_k_def=2,f24_keep=f22_lid_alt,f24_guard=1,f24_aim=1,f24_z=1,f24_c=1",
+     "F12_OPTS": "f22_k=1,f22_l=1,f22_b=1,f22_f=1,f22_b_lift=2,f22_k_ov=.036,f22_k_ov_min=.01,f22_k_rack_pf=1,f22_p=1,f22_lid_alt=1,f22_k_ns=.04,f22_hl=1,f22_k_def=2,f24_keep=f22_lid_alt,f24_guard=1,f24_aim=1,f24_z=1,f24_c=1"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "store_laptop_and_headphones"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "laptop_and_headphone_storage"
+   }
+  },
+  {
+   "id": "toolbox_storage",
+   "description": "Place each tool into its matching slot in a toolbox.",
+   "object_cues": [
+    "tool",
+    "toolbox"
+   ],
+   "action_cues": [
+    "place"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/toolbox_storage",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/toolbox_storage/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/toolbox_storage/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "store_tools_in_toolbox"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "toolbox_storage"
+   }
+  },
+  {
+   "id": "mug_hanging_cluttered",
+   "description": "Pick up mugs and hang them on a mug rack on a re-textured table among distractor objects.",
+   "object_cues": [
+    "mugs",
+    "mug rack"
+   ],
+   "action_cues": [
+    "hang"
+   ],
+   "runtime": {
+    "python": "${RSI_SIM_PYTHON}",
+    "cwd": "${SKILLS}/mug_hanging_cluttered",
+    "model_module": "runner.ps_model",
+    "pythonpath": [
+     "${SKILLS}/mug_hanging_cluttered/candidate",
+     "${RSI_ROBODOJO_ROOT}",
+     "${RSI_ROBODOJO_ROOT}/XPolicyLab"
+    ],
+    "env": {
+     "AG_OUT": "${RUN}",
+     "AG_CANDIDATE": "${SKILLS}/mug_hanging_cluttered/candidate",
+     "AG_MAILBOX": "${RUN}/mailbox",
+     "AG_EPISODE_ID": "ps-${EPISODE_TOKEN}",
+     "AR_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "ROBODOJO_ROOT": "${RSI_ROBODOJO_ROOT}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SAM2_URL": "http://127.0.0.1:${RSI_SAM2_PORT}",
+     "RSI_SAM3_URL": "http://127.0.0.1:${RSI_SAM3_PORT}",
+     "F21_OPTS": "f25_tilt_mm=10,f24_m14=1,f24_m14_win=2,f24_m14_stage=1,f24_m14_ban=0.06,f24_m14_peg=1,f24_m14_keep=1,f24_m14_reg=1,f24_m14_wl=1,P_m14_last=1",
+     "F12_OPTS": "f25_tilt_mm=10,f24_m14=1,f24_m14_win=2,f24_m14_stage=1,f24_m14_ban=0.06,f24_m14_peg=1,f24_m14_keep=1,f24_m14_reg=1,f24_m14_wl=1,P_m14_last=1"
+    },
+    "env_from": {
+     "AG_MAILBOX": "RSI_SEMANTIC_MAILBOX"
+    },
+    "one_episode_per_process": true,
+    "config": {},
+    "program_mode_env": {
+     "AG_TASK": "hang_mugs"
+    }
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "mug_hanging_cluttered"
+   },
+   "scene_condition": "cluttered"
+  },
+  {
+   "id": "size_ordering",
+   "description": "Arrange nesting dolls in a row from left to right, smallest to largest.",
+   "object_cues": [
+    "nesting dolls",
+    "smallest to largest"
+   ],
+   "action_cues": [
+    "arrange"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/stacking_kitchen_assembly",
+    "pythonpath": [
+     "${SKILLS}/stacking_kitchen_assembly"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR"
+    ],
+    "model_module": "XPolicyLab.policy.stacking.model",
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "sort_nesting_dolls_by_size"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "stacking_kitchen_assembly"
+   }
+  },
+  {
+   "id": "tile_game_kong",
+   "description": "Wait for the opponent to discard a tile, then declare a kong and move the four tiles.",
+   "object_cues": [
+    "opponent",
+    "tile",
+    "kong"
+   ],
+   "action_cues": [
+    "wait",
+    "declare"
+   ],
+   "runtime": {
+    "python": "${RSI_POLICY_PYTHON}",
+    "cwd": "${SKILLS}/stacking_kitchen_assembly",
+    "pythonpath": [
+     "${SKILLS}/stacking_kitchen_assembly"
+    ],
+    "env": {
+     "RD_DEPTH_PORT": "${RSI_DEPTH_PORT}",
+     "PG_SAM_GPU": "${RSI_SERVICE_GPU}",
+     "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "run_dir_env": [
+     "PG_AGENT_RUN_DIR"
+    ],
+    "model_module": "XPolicyLab.policy.assembly.model",
+    "config": {
+     "mode": "obsd",
+     "depth_source": "model",
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "make_kong"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "stacking_kitchen_assembly"
+   }
+  },
+  {
+   "id": "block_swapping",
+   "description": "Swap two blocks using an empty mat as buffer, pressing a button after every move.",
+   "object_cues": [
+    "two blocks",
+    "empty mat",
+    "button"
+   ],
+   "action_cues": [
+    "swap",
+    "press"
+   ],
+   "runtime": {
+    "python": "${RSI_SKILL311_PYTHON}",
+    "cwd": "${RUN}",
+    "model_module": "XPolicyLab.policy.swap_blocks_depth_adapter.model",
+    "pythonpath": [
+     "${SKILLS}/block_swapping",
+     "${SKILLS}/block_swapping/XPolicyLab"
+    ],
+    "env": {
+     "RBS_DEPTH_MODE": "model_depth_ft5",
+     "RBS_DEPTH_PORT": "${FREE_PORT}",
+     "RBS_PHYSICAL_GPU": "${RSI_SERVICE_GPU}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+     "RBS_PHYSICAL_GPU_UUID": "${RSI_SERVICE_GPU_UUID}",
+     "NSA_TELEMETRY_DIR": "${RUN}/telemetry",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SHARED_DEPTH_PORT": "${RSI_DEPTH_PORT}"
+    },
+    "config": {
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "swap_blocks"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "block_swapping"
+   }
+  },
+  {
+   "id": "counted_button_pressing",
+   "description": "Press each of two red buttons the number of times shown.",
+   "object_cues": [
+    "red buttons",
+    "number of times"
+   ],
+   "action_cues": [
+    "press"
+   ],
+   "runtime": {
+    "python": "${RSI_SKILL311_PYTHON}",
+    "cwd": "${RUN}",
+    "model_module": "XPolicyLab.policy.press_by_number_depth_adapter.model",
+    "pythonpath": [
+     "${SKILLS}/button_pressing",
+     "${SKILLS}/button_pressing/XPolicyLab"
+    ],
+    "env": {
+     "RBS_DEPTH_MODE": "model_depth_ft5",
+     "RBS_DEPTH_PORT": "${FREE_PORT}",
+     "RBS_PHYSICAL_GPU": "${RSI_SERVICE_GPU}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+     "RBS_PHYSICAL_GPU_UUID": "${RSI_SERVICE_GPU_UUID}",
+     "NSA_TELEMETRY_DIR": "${RUN}/telemetry",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SHARED_DEPTH_PORT": "${RSI_DEPTH_PORT}"
+    },
+    "config": {
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "press_by_number"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "button_pressing"
+   }
+  },
+  {
+   "id": "block_covering_memory",
+   "description": "Cover blocks with cups from left to right, remember their colors, then reveal them in the asked order.",
+   "object_cues": [
+    "blocks",
+    "colors"
+   ],
+   "action_cues": [
+    "cover",
+    "remember"
+   ],
+   "runtime": {
+    "python": "${RSI_SKILL311_PYTHON}",
+    "cwd": "${RUN}",
+    "model_module": "XPolicyLab.policy.cover_blocks_depth_adapter.model",
+    "pythonpath": [
+     "${SKILLS}/block_covering",
+     "${SKILLS}/block_covering/XPolicyLab"
+    ],
+    "env": {
+     "RBS_DEPTH_MODE": "model_depth_ft5",
+     "RBS_DEPTH_PORT": "${FREE_PORT}",
+     "RBS_PHYSICAL_GPU": "${RSI_SERVICE_GPU}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+     "RBS_PHYSICAL_GPU_UUID": "${RSI_SERVICE_GPU_UUID}",
+     "NSA_TELEMETRY_DIR": "${RUN}/telemetry",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SHARED_DEPTH_PORT": "${RSI_DEPTH_PORT}"
+    },
+    "config": {
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "cover_blocks"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "block_covering"
+   }
+  },
+  {
+   "id": "tool_alignment",
+   "description": "Use a set square as a tool to push three blocks into a straight row.",
+   "object_cues": [
+    "set square",
+    "three blocks"
+   ],
+   "action_cues": [
+    "push"
+   ],
+   "runtime": {
+    "python": "${RSI_SKILL311_PYTHON}",
+    "cwd": "${RUN}",
+    "model_module": "XPolicyLab.policy.align_blocks_depth_adapter.model",
+    "pythonpath": [
+     "${SKILLS}/tool_alignment",
+     "${SKILLS}/tool_alignment/XPolicyLab"
+    ],
+    "env": {
+     "RBS_DEPTH_MODE": "model_depth_ft5",
+     "RBS_DEPTH_PORT": "${FREE_PORT}",
+     "RBS_PHYSICAL_GPU": "${RSI_SERVICE_GPU}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+     "RBS_PHYSICAL_GPU_UUID": "${RSI_SERVICE_GPU_UUID}",
+     "NSA_TELEMETRY_DIR": "${RUN}/telemetry",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SHARED_DEPTH_PORT": "${RSI_DEPTH_PORT}"
+    },
+    "config": {
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "align_blocks"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "tool_alignment"
+   }
+  },
+  {
+   "id": "t_block_swapping",
+   "description": "Pick up two T-shaped blocks, swap their positions and put them back in the right orientation.",
+   "object_cues": [
+    "two t shaped blocks"
+   ],
+   "action_cues": [
+    "pick up",
+    "swap"
+   ],
+   "runtime": {
+    "python": "${RSI_SKILL311_PYTHON}",
+    "cwd": "${RUN}",
+    "model_module": "XPolicyLab.policy.swap_t_depth_adapter.model",
+    "pythonpath": [
+     "${SKILLS}/t_block_swapping",
+     "${SKILLS}/t_block_swapping/XPolicyLab"
+    ],
+    "env": {
+     "RBS_DEPTH_MODE": "model_depth_ft5",
+     "RBS_DEPTH_PORT": "${FREE_PORT}",
+     "RBS_PHYSICAL_GPU": "${RSI_SERVICE_GPU}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+     "RBS_PHYSICAL_GPU_UUID": "${RSI_SERVICE_GPU_UUID}",
+     "NSA_TELEMETRY_DIR": "${RUN}/telemetry",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SHARED_DEPTH_PORT": "${RSI_DEPTH_PORT}"
+    },
+    "config": {
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "swap_T"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "t_block_swapping"
+   }
+  },
+  {
+   "id": "board_game_play",
+   "description": "Play tic-tac-toe as the first player by placing pieces on the board.",
+   "object_cues": [
+    "tic tac toe"
+   ],
+   "action_cues": [
+    "play"
+   ],
+   "runtime": {
+    "python": "${RSI_SKILL311_PYTHON}",
+    "cwd": "${RUN}",
+    "model_module": "XPolicyLab.policy.play_tic_tac_toe_depth_adapter.model",
+    "pythonpath": [
+     "${SKILLS}/board_game",
+     "${SKILLS}/board_game/XPolicyLab"
+    ],
+    "env": {
+     "RBS_DEPTH_MODE": "model_depth_ft5",
+     "RBS_DEPTH_PORT": "${FREE_PORT}",
+     "RBS_PHYSICAL_GPU": "${RSI_SERVICE_GPU}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+     "RBS_PHYSICAL_GPU_UUID": "${RSI_SERVICE_GPU_UUID}",
+     "NSA_TELEMETRY_DIR": "${RUN}/telemetry",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SHARED_DEPTH_PORT": "${RSI_DEPTH_PORT}"
+    },
+    "config": {
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "play_tic_tac_toe"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "board_game"
+   }
+  },
+  {
+   "id": "tool_sweeping",
+   "description": "Hand a broom to the right gripper and sweep blocks or objects into a dustpan.",
+   "object_cues": [
+    "broom",
+    "dustpan"
+   ],
+   "action_cues": [
+    "pick up",
+    "sweep"
+   ],
+   "runtime": {
+    "python": "${RSI_SKILL311_PYTHON}",
+    "cwd": "${RUN}",
+    "model_module": "XPolicyLab.policy.sweep_blocks_depth_adapter.model",
+    "pythonpath": [
+     "${SKILLS}/sweeping",
+     "${SKILLS}/sweeping/XPolicyLab"
+    ],
+    "env": {
+     "RBS_DEPTH_MODE": "model_depth_ft5",
+     "RBS_DEPTH_PORT": "${FREE_PORT}",
+     "RBS_PHYSICAL_GPU": "${RSI_SERVICE_GPU}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+     "RBS_PHYSICAL_GPU_UUID": "${RSI_SERVICE_GPU_UUID}",
+     "NSA_TELEMETRY_DIR": "${RUN}/telemetry",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SHARED_DEPTH_PORT": "${RSI_DEPTH_PORT}"
+    },
+    "config": {
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "sweep_blocks"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "sweeping"
+   }
+  },
+  {
+   "id": "equation_completion",
+   "description": "Complete a card equation by placing the missing number or operator card on the pad.",
+   "object_cues": [
+    "equation",
+    "missing number",
+    "operator"
+   ],
+   "action_cues": [
+    "complete",
+    "placing"
+   ],
+   "runtime": {
+    "python": "${RSI_SKILL311_PYTHON}",
+    "cwd": "${RUN}",
+    "model_module": "XPolicyLab.policy.solve_equation_depth_adapter.model",
+    "pythonpath": [
+     "${SKILLS}/equation_cards",
+     "${SKILLS}/equation_cards/XPolicyLab"
+    ],
+    "env": {
+     "RBS_DEPTH_MODE": "model_depth_ft5",
+     "RBS_DEPTH_PORT": "${FREE_PORT}",
+     "RBS_PHYSICAL_GPU": "${RSI_SERVICE_GPU}",
+     "CUDA_VISIBLE_DEVICES": "${RSI_SERVICE_GPU}",
+     "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+     "RBS_PHYSICAL_GPU_UUID": "${RSI_SERVICE_GPU_UUID}",
+     "NSA_TELEMETRY_DIR": "${RUN}/telemetry",
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "RSI_SHARED_DEPTH_PORT": "${RSI_DEPTH_PORT}"
+    },
+    "config": {
+     "env_cfg_type": "arx_x5",
+     "action_type": "ee",
+     "program_mode": "solve_equation"
+    },
+    "program_mode_key": "task_name"
+   },
+   "implementation": {
+    "kind": "closed-loop program",
+    "skill_dir": "equation_cards"
+   }
+  }
+ ]
+}

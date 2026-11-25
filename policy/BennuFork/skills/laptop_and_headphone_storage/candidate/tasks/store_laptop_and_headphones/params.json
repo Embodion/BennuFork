@@ -1,0 +1,334 @@
+{
+ "max_stagnant_visits": 4,
+ "max_transitions": 50,
+ "skills": {},
+ "perception": {},
+ "alt": {
+  "joint_limits_deg": [
+   [
+    -180,
+    180
+   ],
+   [
+    0,
+    180
+   ],
+   [
+    0,
+    180
+   ],
+   [
+    -90,
+    90
+   ],
+   [
+    -90,
+    90
+   ],
+   [
+    -180,
+    180
+   ]
+  ],
+  "table_prior": 0.74,
+  "grasp_depth": 0.016,
+  "grasp_min_h": 0.013,
+  "pre_h": 0.08,
+  "lift_h": 0.12,
+  "stage_xy": [
+   -0.24,
+   -0.14
+  ],
+  "stage_dz": -0.02,
+  "over_h": 0.06,
+  "hang_h": 0.042,
+  "hang_back": 0.0,
+  "prehang_back": 0.1,
+  "retreat": 0.12,
+  "release_grip": 1.0,
+  "release_steps": 8,
+  "close_steps": 11,
+  "settle_swing": 7,
+  "cap_fast": 0.12,
+  "cap_slow": 0.06,
+  "cap_turn": 0.06,
+  "cap_hang": 0.025,
+  "cap_upright": 0.05,
+  "saddle_wrist": "",
+  "carry_lifts": [
+   [
+    0.11,
+    0.07
+   ],
+   [
+    0.06,
+    0.07
+   ]
+  ],
+  "drop_abort": false,
+  "home_reserve_actions": 20,
+  "lid_tilts": [
+   35,
+   45,
+   25
+  ],
+  "lid_behind": 0.045,
+  "lid_hook_depth": 0.01,
+  "lid_r_end_frac": 0.8,
+  "lid_press_off": 0.016,
+  "lid_end_deg": 178,
+  "lid_step_deg": 10,
+  "lid_pre_dz": 0.035,
+  "cap_lid": 0.05,
+  "random_seeds": 24,
+  "push_d": 0.05,
+  "push_x_in": 0.035,
+  "push_behind": 0.022,
+  "push_low": 0.006,
+  "cap_push": 0.02,
+  "grasp_diag_deg": 75,
+  "grasp_x_off": -0.02,
+  "grasp_z_below": 0.004,
+  "grasp_inset": 0.013,
+  "rack_floor_h": 0.012,
+  "insert_above": 0.07,
+  "ins_retreat": 0.08,
+  "laptop_release_grip": 1.0,
+  "lap_rel_stage": [
+   0.35,
+   6
+  ],
+  "laptop_min_actions": 260,
+  "lp_mode": "front",
+  "turn_deg": [
+   90,
+   90
+  ],
+  "pad_tilt": true,
+  "mid_at_tcp": true,
+  "turn_level_pitches": [
+   20
+  ],
+  "turn_overhangs": [
+   0.04,
+   0.018
+  ],
+  "turn_place_settle": 2,
+  "min_overhang": 0.01,
+  "turn_gx": [
+   0.0,
+   -0.02,
+   0.02,
+   -0.04
+  ],
+  "turn_dx": [
+   0.0,
+   -0.03,
+   -0.06,
+   -0.08,
+   0.03
+  ],
+  "grasp_x_offs": [
+   0.0,
+   0.01,
+   -0.01,
+   -0.02
+  ],
+  "grasp_diag_pitch": [
+   [
+    15,
+    20
+   ],
+   [
+    0,
+    20
+   ],
+   [
+    0,
+    30
+   ],
+   [
+    30,
+    20
+   ]
+  ],
+  "drag_regrasp": true,
+  "drag_target_overhang": 0.05,
+  "drag_max": 0.04,
+  "cap_drag": 0.02,
+  "rack_mode": "walls",
+  "insert_check": true,
+  "insert_depth_ok": 0.008,
+  "insert_offsets": [
+   -0.006,
+   0.006,
+   -0.012,
+   0.012
+  ],
+  "turn_close_steps": 9,
+  "open_steps": 6,
+  "turn_push_predict": true,
+  "push_ratio": 0.88,
+  "saddle_opts": {
+   "min_pts": 3,
+   "top_pct": 97,
+   "dome_ratio": 1.5
+  },
+  "adaptive_inset": true,
+  "grasp_inset_min": 0.009,
+  "turn_theta_fallback": [
+   -10,
+   10
+  ],
+  "hs_grasp_branches": 6,
+  "lift_opts": [
+   [
+    0.12,
+    0
+   ],
+   [
+    0.09,
+    0
+   ],
+   [
+    0.12,
+    0.06
+   ],
+   [
+    0.09,
+    0.06
+   ],
+   [
+    0.12,
+    0.12
+   ],
+   [
+    0.07,
+    0.06
+   ],
+   [
+    0.09,
+    0.12
+   ]
+  ],
+  "turn_align_riser": true,
+  "hs_relay": false,
+  "hs_slip_retry": false,
+  "riser_yaw_min": 8.0,
+  "hs_guard": false,
+  "hs_guard_step": 0.005,
+  "hs_guard_down": 0.03,
+  "hs_guard_err": 0.004,
+  "cap_guard": 0.02,
+  "guard_settle": 3,
+  "hs_probe": false,
+  "probe_err": 0.008,
+  "probe_ok": 0.005,
+  "probe_lift": 0.03,
+  "probe_offs": [
+   0.012,
+   -0.012,
+   0.024,
+   -0.024
+  ],
+  "hs_phi_off": 0.0,
+  "hs_phi_rule": [
+   [
+    80.0,
+    30.0
+   ]
+  ],
+  "ins_guard": true,
+  "ins_guard_step": 0.005,
+  "ins_guard_df": 0.0015,
+  "ins_guard_dz": 0.003,
+  "ins_guard_margin": 0.015,
+  "ins_guard_offsets": [
+   -0.006,
+   0.006
+  ],
+  "ins_guard_wall_ok": 0.008,
+  "robust_percep": true,
+  "hs_max_area": 950,
+  "lid_recheck": 1,
+  "hs_late_relay": true,
+  "hs_relay_min": 230,
+  "rack_plausible": true,
+  "ins_any_colour": true,
+  "insert_anchor": true,
+  "carry_flat": false,
+  "slot_tmpl": [
+   0.035,
+   0.0176
+  ],
+  "stand_model": [
+   0.018,
+   0.271
+  ],
+  "hs_cup_pca": 3.5,
+  "drag_com_margin": 0.01,
+  "ins_repinch": [
+   0.015,
+   0.03,
+   0.005
+  ],
+  "lid_first_x": 0.0,
+  "repinch_only_lid_first": true,
+  "lp_min_overhang": 0.004,
+  "lp_inset_min": 0.005,
+  "rack_rgb_yaw": [
+   15
+  ],
+  "slot_side_geom": true,
+  "c2_fast": [
+   3.5,
+   0.1
+  ],
+  "ins_settle_above": [
+   8,
+   50
+  ],
+  "hs_lap_guard": true,
+  "hs_lap_relid": true,
+  "hs_coll_margin": 0.01,
+  "hs_coll_min": 3,
+  "hs_regrasp": [
+   -0.015,
+   0.01,
+   250
+  ],
+  "hs_plate_adj": [
+   0.042,
+   0.018,
+   0.55
+  ],
+  "hs_cups": [
+   0.5,
+   30
+  ],
+  "hs_top_clamp": [
+   0.046,
+   0.038
+  ],
+  "hs_aim": [
+   "sam3",
+   0.008,
+   0.06,
+   1,
+   0.008,
+   0.008
+  ],
+  "hs_miss_regrasp": 0.5,
+  "hs_regrasp_keep_xy": true,
+  "hs_regrasp_reaim": true,
+  "hs_snap": true,
+  "drag_press": [
+   0.035,
+   0.006,
+   0.55,
+   200,
+   0.03
+  ],
+  "cap_turn_flat": 0.075
+ }
+}

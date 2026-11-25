@@ -1,0 +1,70 @@
+{
+ "paths": {
+  "rd_depth_root": "${RSI_RD_DEPTH_ROOT}",
+  "depth_python": "${RSI_DEPTH_PYTHON}",
+  "sim_python": "${RSI_SIM_PYTHON}",
+  "sam3_python": "${RSI_SAM3_SERVICE_PYTHON}",
+  "service_tools": "${ROOT}/services_pinned/tools",
+  "sam2_models": "${ROOT}/services_pinned/sam2_models"
+ },
+ "services": {
+  "depth": {
+   "port": null,
+   "python": "${depth_python}",
+   "cwd": "${rd_depth_root}",
+   "args": [
+    "${service_tools}/rd_depth_server.py",
+    "--root",
+    "${rd_depth_root}",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "${PORT}",
+    "--device",
+    "cuda:0",
+    "--weights",
+    "${rd_depth_root}/weights/ft7_full.pt"
+   ],
+   "ready_timeout_s": 900,
+   "note": "rd_depth ft7 (sha256 3d9b442e...) served by the hardened wrapper (same protocol/estimator as rd_depth.server; a failed auth handshake drops only that connection). Readiness = DepthClient.info().",
+   "probe": "rd_depth"
+  },
+  "sam2": {
+   "port": null,
+   "python": "${sim_python}",
+   "args": [
+    "${service_tools}/sam_service.py",
+    "--port",
+    "${PORT}",
+    "--replicas",
+    "2",
+    "--checkpoint",
+    "${sam2_models}/sam2.1_hiera_small.pt",
+    "--backend",
+    "${sam2_models}/sam2_backend",
+    "--provenance-out",
+    "${RUN}/sam2_provenance.json"
+   ],
+   "env": {
+    "PYTHONPATH": "${sam2_models}/python_extra"
+   },
+   "ready_timeout_s": 900,
+   "note": "SAM 2.1 hiera-small HTTP service used by the multi-step object skills (runtime_params perception.sam_endpoint :18873)",
+   "probe": "http"
+  },
+  "sam3": {
+   "port": null,
+   "python": "${sam3_python}",
+   "args": [
+    "${service_tools}/sam3_service.py",
+    "--port",
+    "${PORT}",
+    "--mem-gb",
+    "10"
+   ],
+   "ready_timeout_s": 900,
+   "note": "SAM 3 HTTP service used by the multi-step object skills (:18891, hard-coded in their local_vision client); interpreter = dev localvision venv (py3.12, torch 2.7.1 cu126), the env it was validated with",
+   "probe": "http"
+  }
+ }
+}

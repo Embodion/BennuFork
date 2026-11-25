@@ -1,0 +1,16 @@
+# pinned from the interpreter the skills were evaluated with (pip freeze, 2026-10-27): envs/policy (py3.11) - single-task skills + dev, and the agent itself
+annotated-types==0.8.0
+h5py==3.16.0
+msgpack==1.2.2
+msgpack-numpy==0.4.8
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+pillow==11.3.0
+pydantic==2.11.10
+pydantic_core==2.33.2
+PyYAML==6.0.3
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+usd-core==26.8
+websockets==15.0.1
+packaging==26.3
