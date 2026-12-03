@@ -1,4 +1,101 @@
-# BennuFork — RoboDojo submission (Roboscience)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/bennufork_logo_dark.png">
+    <img src="assets/bennufork_logo.png" alt="BennuFork" width="560">
+  </picture>
+</p>
+
+<h3 align="center">Scaling Agent Forks at Development Time for LLM-Free Robot Policies</h3>
+
+<p align="center">
+  <a href="https://zzy816.github.io/BennuFork/"><img src="https://img.shields.io/badge/Project-Page-2A78D6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
+  <img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv (coming soon)">
+  <img src="https://img.shields.io/badge/RoboDojo-86.4%20%2F%2081.0%25-1BAF7A?style=for-the-badge" alt="RoboDojo 86.4 / 81.0%">
+  <img src="https://img.shields.io/badge/LLM%20calls%20at%20inference-0-EB6834?style=for-the-badge" alt="0 LLM calls at inference">
+</p>
+
+<p align="center">
+  Zheng Sun<sup>*</sup> &nbsp; Ge Wang<sup>*</sup> &nbsp; Mingkai Jia<sup>*</sup> &nbsp; Ziyue Zhu<sup>*†</sup> &nbsp;
+  Rui Zhang &nbsp; Qiang He &nbsp; Zhiqi Xiao &nbsp; Yi Zhong &nbsp; Quanxing Pan &nbsp; Ye Tian &nbsp; Lin Shao<sup>‡</sup>
+  <br>
+  <sub><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Project leader &nbsp; <sup>‡</sup>Corresponding author</sub>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/roboscience_dark.png">
+    <img src="assets/roboscience.png" alt="RoboScience" width="170">
+  </picture>
+</p>
+
+<p align="center">
+  <img src="assets/teaser.jpg" alt="Sprout-and-Graft in four panels" width="100%">
+</p>
+
+**BennuFork** spends compute at development time instead of at inference. Coding agents write the robot controllers,
+and we scale the effort on each task by **forking** parallel agent sessions; a fork is grafted back only if it clears a
+paired gate fixed before the round begins. What ships is plain code: a robot policy that makes **no LLM or VLM call at
+inference** and covers all 54 RoboDojo task variants. This repository contains the released policy as an
+[XPolicyLab](https://github.com/RoboDojo) adapter.
+
+## Highlights
+
+- **Zero LLM / VLM calls at inference.** Every episode runs frozen closed-loop programs that read only the official
+  observation (three RGB cameras, robot state, instruction), plus local perception models.
+- **Sprout-and-Graft.** When a task line stalls, fresh agent sessions (*sprouts*) are forked from its frozen code with
+  different briefs and told to treat the old conclusions as hypotheses. Over twelve rounds, 147 sprouts ran and 31 were
+  grafted.
+- **Strong RoboDojo results.** On the public seed-2 layouts under the official protocol, BennuFork reaches a score of
+  **86.4** and a success rate of **81.0%** across 54 task variants, above the best official leaderboard entry (74.2 / 68.9%).
+- **Real2Sim2Real.** The same loop transfers to a physical dual-arm robot: agents iterate in a simulator rebuilt from one
+  demonstration of the real scene, and the frozen controllers run on the real arms.
+
+## Method
+
+<p align="center">
+  <img src="assets/method.jpg" alt="Sprout-and-Graft on a RoboDojo task" width="100%">
+</p>
+
+Each task is owned by a long-running **trunk** session that takes it from the success check to a frozen,
+observation-only controller. When the trunk stalls, a coordinator **sprouts** fresh sessions on copies of the frozen code.
+Each sprout freezes one candidate, which is **grafted** back only if it beats the trunk on reserved layouts it never saw,
+under a rule written before the round began, without breaking a layout that used to work.
+
+<p align="center">
+  <img src="assets/r2s.jpg" alt="Real2Sim2Real" width="100%">
+</p>
+
+**Real2Sim2Real.** One hand-guided demonstration on the real rig is rebuilt into a checked simulation world; agents
+iterate under the real robot's limits and are adopted only on perturbed held-out layouts; the frozen controller runs on
+the real arms, and real failures become new simulator conditions.
+
+## Results
+
+| | Generalization | Precision | Long-horizon | Memory | Open | **Score** | **SR (%)** |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q0-Preview (best official entry) | 64.0 | 65.3 | 69.8 | 93.7 | 78.2 | 74.2 | 68.9 |
+| GO-3 Nano Preview | 36.5 | 78.7 | 68.2 | 64.5 | 61.7 | 61.9 | 56.4 |
+| PyRUA-Lean | 48.3 | 44.8 | 54.3 | 68.4 | 60.6 | 55.3 | 50.4 |
+| **BennuFork (ours)**<sup>†</sup> | **75.9** | **91.2** | **83.2** | 93.6 | **87.9** | **86.4** | **81.0** |
+
+<sub>Score per capability group; official entries retrieved 2026-11-03. <sup>†</sup>Self-test on the public seed-2 layouts with
+the official protocol (2,100 episodes), not an official evaluation. Every other entry runs a large model at test time;
+BennuFork does not.</sub>
+
+<p align="center">
+  <img src="assets/glance.jpg" alt="BennuFork at a glance" width="100%">
+</p>
+
+## Real robot
+
+<p align="center">
+  <a href="https://zzy816.github.io/BennuFork/#real"><img src="assets/real_robot.jpg" alt="Real-robot rollouts" width="100%"></a>
+</p>
+
+Frozen controllers on an ARX dual-arm robot. Videos of all tasks, real and simulated, are on the
+[project page](https://zzy816.github.io/BennuFork/).
+
+## Getting started
 
 BennuFork is a single fixed agent over a library of closed-loop manipulation programs ("skills") written and refined by a
 recursive self-improvement loop: coding agents iterated on the programs with simulator feedback during development; they
@@ -9,11 +106,66 @@ only through the official `arx_x5` observation (three RGB cameras, robot state, 
 Eval-only (no trained policy network). Supports `bench_name=RoboDojo`, `env_cfg_type=arx_x5`,
 `action_type=ee`, all 54 task variants (42 base + 12 `_random`).
 
-This repository holds one XPolicyLab policy adapter, [`policy/BennuFork/`](policy/BennuFork/), whose
-[README](policy/BennuFork/README.md) follows the XPolicyLab template (installation, model assets, evaluation, configuration,
-notes). The submission description with test evidence is [`policy/BennuFork/SUBMISSION.md`](policy/BennuFork/SUBMISSION.md).
+The released policy is a single XPolicyLab adapter, [`policy/BennuFork/`](policy/BennuFork/). Its
+[README](policy/BennuFork/README.md) covers installation, model assets, evaluation and configuration; the submission
+description with test evidence is [`policy/BennuFork/SUBMISSION.md`](policy/BennuFork/SUBMISSION.md).
+Eval-only (no trained policy network). Supports `bench_name=RoboDojo`, `env_cfg_type=arx_x5`, `action_type=ee`, all 54
+task variants (42 base + 12 `_random`).
 
-## Results (self-test, seed 2 public layouts)
+### Quick start for evaluators
+
+Requirements: a RoboDojo workspace installed with RoboDojo's `scripts/install.sh` (conda env `RoboDojo`, `conda` on
+`PATH`), RoboDojo assets current (`scripts/init_assets.sh`; some seed-2 layouts use objects added after the first asset
+release, and `Eval_Layout/.../2` must be present), NVIDIA driver >= 580, network access to PyPI, download.pytorch.org, ModelScope and dl.fbaipublicfiles.com. Per evaluation running at the
+same time: about 27 GB GPU memory on the policy side (worst case; typically 17-24 GB) plus 10-12 GB for the Isaac Sim client.
+Give each evaluation a GPU with that much memory reserved for it: if other jobs fill the card mid-episode, a program can
+fail to start its perception workers (CUDA out of memory) and score 0 on that episode.
+
+```bash
+# 1. put the adapter into the workspace
+cp -r policy/BennuFork <RoboDojo>/XPolicyLab/policy/BennuFork
+cd <RoboDojo>/XPolicyLab/policy/BennuFork
+
+# 2. interpreters (~25 GB, pinned requirements) and perception weights (~9.4 GB, sha256-verified)
+bash install.sh
+python3 download_assets.py
+envs/policy/bin/python tools_check_install.py --assets
+
+# 3. evaluation shell: the client reads deploy.yml with the RoboDojo interpreter, and Isaac Sim must not stop at its
+#    EULA prompt in a non-interactive run
+conda activate RoboDojo
+export OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y PRIVACY_CONSENT=Y
+
+# 4. one task
+bash eval.sh RoboDojo stack_bowls bennufork_v1 arx_x5 ee 2 0 0 $PWD/envs/policy RoboDojo
+```
+
+Full leaderboard run, per task and seed with the standard RoboDojo entry, then the official summary:
+
+```bash
+cd <RoboDojo>
+bash scripts/robodojo.sh eval --policy-dir XPolicyLab/policy/BennuFork --task <task> --ckpt bennufork_v1 \
+  --policy-env $PWD/XPolicyLab/policy/BennuFork/envs/policy --seed <seed> --policy-gpu <id> --env-gpu <id> --eval-env RoboDojo
+bash scripts/robodojo.sh summarize
+```
+
+Every policy server serves one environment (`eval_batch: false`) and
+starts its own perception services on free local ports, so several tasks can be evaluated on one machine in parallel
+(one evaluation per GPU in our runs). An episode takes about 3-17 min depending on the task.
+
+### Notes
+
+- Assets: some seed-2 layouts use objects added to the RoboDojo assets after their first release; the local `Assets/`
+  must match the current RoboDojo asset repository (`scripts/init_assets.sh`), otherwise those scenes fail at creation.
+- `install.sh` builds `envs/sam2_probe` as a venv over the RoboDojo env; pip may report a `portalocker` version
+  mismatch with `isaacsim-core` there. It is harmless: that venv runs only SAM 2.1 workers.
+- Links in `policy/BennuFork/README.md` to `../../README.md` point to XPolicyLab's root README once the adapter sits in
+  `XPolicyLab/policy/` (they do not resolve inside this repository).
+- Episodes the PhysX monitor marks unstable are not counted by the official client (they appear as `Unstable nums`).
+- Weights: rd_depth ft7 (ModelScope `zzyroboscience/bennufork-rd-depth-ft7`, CC BY-NC 4.0), SAM 2.1
+  (dl.fbaipublicfiles.com, Apache-2.0), SAM 3 (ModelScope `facebook/sam3`, SAM License). Non-commercial use.
+
+### Full results (self-test, seed-2 public layouts)
 
 Official protocol: the first 50 layouts of every standalone task and the first 25 standard + 25 `_random` layouts of every
 generalization task (2100 episodes, one episode per layout) through the standard `eval.sh`, aggregated with RoboDojo's
@@ -183,63 +335,11 @@ Additional view only: each of the 12 Generalization tasks is listed as the 25-ep
 
 </details>
 
-## Quick start for evaluators
-
-Requirements: a RoboDojo workspace installed with RoboDojo's `scripts/install.sh` (conda env `RoboDojo`, `conda` on
-`PATH`), RoboDojo assets current (`scripts/init_assets.sh`; some seed-2 layouts use objects added after the first asset
-release, and `Eval_Layout/.../2` must be present), NVIDIA driver >= 580, network access to PyPI, download.pytorch.org, ModelScope and dl.fbaipublicfiles.com. Per evaluation running at the
-same time: about 27 GB GPU memory on the policy side (worst case; typically 17-24 GB) plus 10-12 GB for the Isaac Sim client.
-Give each evaluation a GPU with that much memory reserved for it: if other jobs fill the card mid-episode, a program can
-fail to start its perception workers (CUDA out of memory) and score 0 on that episode.
-
-```bash
-# 1. put the adapter into the workspace
-cp -r policy/BennuFork <RoboDojo>/XPolicyLab/policy/BennuFork
-cd <RoboDojo>/XPolicyLab/policy/BennuFork
-
-# 2. interpreters (~25 GB, pinned requirements) and perception weights (~9.4 GB, sha256-verified)
-bash install.sh
-python3 download_assets.py
-envs/policy/bin/python tools_check_install.py --assets
-
-# 3. evaluation shell: the client reads deploy.yml with the RoboDojo interpreter, and Isaac Sim must not stop at its
-#    EULA prompt in a non-interactive run
-conda activate RoboDojo
-export OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y PRIVACY_CONSENT=Y
-
-# 4. one task
-bash eval.sh RoboDojo stack_bowls bennufork_v1 arx_x5 ee 2 0 0 $PWD/envs/policy RoboDojo
-```
-
-Full leaderboard run, per task and seed with the standard RoboDojo entry, then the official summary:
-
-```bash
-cd <RoboDojo>
-bash scripts/robodojo.sh eval --policy-dir XPolicyLab/policy/BennuFork --task <task> --ckpt bennufork_v1 \
-  --policy-env $PWD/XPolicyLab/policy/BennuFork/envs/policy --seed <seed> --policy-gpu <id> --env-gpu <id> --eval-env RoboDojo
-bash scripts/robodojo.sh summarize
-```
-
-Every policy server serves one environment (`eval_batch: false`) and
-starts its own perception services on free local ports, so several tasks can be evaluated on one machine in parallel
-(one evaluation per GPU in our runs). An episode takes about 3-17 min depending on the task.
-
-## Notes
-
-- Assets: some seed-2 layouts use objects added to the RoboDojo assets after their first release; the local `Assets/`
-  must match the current RoboDojo asset repository (`scripts/init_assets.sh`), otherwise those scenes fail at creation.
-- `install.sh` builds `envs/sam2_probe` as a venv over the RoboDojo env; pip may report a `portalocker` version
-  mismatch with `isaacsim-core` there. It is harmless: that venv runs only SAM 2.1 workers.
-- Links in `policy/BennuFork/README.md` to `../../README.md` point to XPolicyLab's root README once the adapter sits in
-  `XPolicyLab/policy/` (they do not resolve inside this repository).
-- Episodes the PhysX monitor marks unstable are not counted by the official client (they appear as `Unstable nums`).
-- Weights: rd_depth ft7 (ModelScope `zzyroboscience/bennufork-rd-depth-ft7`, CC BY-NC 4.0), SAM 2.1
-  (dl.fbaipublicfiles.com, Apache-2.0), SAM 3 (ModelScope `facebook/sam3`, SAM License). Non-commercial use.
-
 ## Repository layout
 
 ```text
 README.md                        this page
+assets/                          figures and logos used by this page
 policy/BennuFork/                the XPolicyLab adapter (copy into XPolicyLab/policy/)
   README.md                      install / model assets / evaluation / configuration / notes
   SUBMISSION.md                  submission description and test evidence
@@ -250,3 +350,17 @@ policy/BennuFork/                the XPolicyLab adapter (copy into XPolicyLab/po
   install.sh download_assets.py  environments and weights
   eval.sh deploy.py deploy.yml setup_eval_*.sh       standard XPolicyLab entry points
 ```
+
+## Citation
+
+```bibtex
+@techreport{bennufork2026,
+  title       = {BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies},
+  author      = {Sun, Zheng and Wang, Ge and Jia, Mingkai and Zhu, Ziyue and Zhang, Rui and He, Qiang and
+                 Xiao, Zhiqi and Zhong, Yi and Pan, Quanxing and Tian, Ye and Shao, Lin},
+  institution = {RoboScience},
+  year        = {2026}
+}
+```
+
+The arXiv version is coming soon; this entry will be updated with the arXiv identifier.
