@@ -8,7 +8,7 @@
 <h3 align="center">Scaling Agent Forks at Development Time for LLM-Free Robot Policies</h3>
 
 <p align="center">
-  <a href="https://zzy816.github.io/BennuFork/"><img src="https://img.shields.io/badge/Project-Page-2A78D6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
+  <a href="https://embodion.github.io/BennuFork/"><img src="https://img.shields.io/badge/Project-Page-2A78D6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
   <img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv (coming soon)">
   <img src="https://img.shields.io/badge/RoboDojo-86.4%20%2F%2081.0%25-1BAF7A?style=for-the-badge" alt="RoboDojo 86.4 / 81.0%">
   <img src="https://img.shields.io/badge/LLM%20calls%20at%20inference-0-EB6834?style=for-the-badge" alt="0 LLM calls at inference">
@@ -89,11 +89,11 @@ BennuFork does not.</sub>
 ## Real robot
 
 <p align="center">
-  <a href="https://zzy816.github.io/BennuFork/#real"><img src="assets/real_robot.jpg" alt="Real-robot rollouts" width="100%"></a>
+  <a href="https://embodion.github.io/BennuFork/#real"><img src="assets/real_robot.jpg" alt="Real-robot rollouts" width="100%"></a>
 </p>
 
 Frozen controllers on an ARX dual-arm robot. Videos of all tasks, real and simulated, are on the
-[project page](https://zzy816.github.io/BennuFork/).
+[project page](https://embodion.github.io/BennuFork/).
 
 ## Getting started
 
