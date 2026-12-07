@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://embodion.github.io/BennuFork/"><img src="https://img.shields.io/badge/Project-Page-2A78D6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
-  <img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv (coming soon)">
+  <a href="https://arxiv.org/abs/2612.07080"><img src="https://img.shields.io/badge/arXiv-2612.07080-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv 2612.07080"></a>
   <img src="https://img.shields.io/badge/RoboDojo-86.4%20%2F%2081.0%25-1BAF7A?style=for-the-badge" alt="RoboDojo 86.4 / 81.0%">
   <img src="https://img.shields.io/badge/LLM%20calls%20at%20inference-0-EB6834?style=for-the-badge" alt="0 LLM calls at inference">
 </p>
@@ -354,13 +354,12 @@ policy/BennuFork/                the XPolicyLab adapter (copy into XPolicyLab/po
 ## Citation
 
 ```bibtex
-@techreport{bennufork2026,
-  title       = {BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies},
-  author      = {Sun, Zheng and Wang, Ge and Jia, Mingkai and Zhu, Ziyue and Zhang, Rui and He, Qiang and
-                 Xiao, Zhiqi and Zhong, Yi and Pan, Quanxing and Tian, Ye and Shao, Lin},
-  institution = {RoboScience},
-  year        = {2026}
+@article{sun2026bennufork,
+  title   = {BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies},
+  author  = {Sun, Zheng and Wang, Ge and Jia, Mingkai and Zhu, Ziyue and Zhang, Rui and He, Qiang and
+             Xiao, Zhiqi and Zhong, Yi and Pan, Quanxing and Tian, Ye and Shao, Lin},
+  journal = {arXiv preprint arXiv:2612.07080},
+  year    = {2026}
 }
 ```
 
-The arXiv version is coming soon; this entry will be updated with the arXiv identifier.
